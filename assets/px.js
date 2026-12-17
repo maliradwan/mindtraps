@@ -1,0 +1,31 @@
+/* بكسل ميتا: الزيارات، ومشاهدة صفحة الكتاب، والضغط على الدفع.
+   الشراء نفسه يسجّله ووب ببكسله، فلا يُرسل من هنا حتى لا يُحسب مرتين. */
+(function () {
+  var ID = '2213695362536891';
+  !function (f, b, e, v, n, t, s) {
+    if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) };
+    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+    t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+  }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', ID);
+  fbq('track', 'PageView');
+
+  var BOOKS = {
+    money: ['عقلك يكره الغنى', 9], ai: ['العقل الذي لا ينام', 8], screen: ['تسعون يوماً بلا شاشة', 8],
+    people: ['فن قراءة الناس', 7], dua: ['قوانين الاستجابة', 7]
+  };
+  var PLANS = {
+    plan_7P6MW0h7WLnxi: ['عقلك يكره الغنى', 9], plan_8Aelw6xgkN47I: ['العقل الذي لا ينام', 8],
+    plan_9gefyDljAxVpw: ['تسعون يوماً بلا شاشة', 8], plan_cdCmxdbfKqxKV: ['فن قراءة الناس', 7],
+    plan_0o8S1shtTj58W: ['قوانين الاستجابة', 7], plan_9YX1vvuvZfA19: ['المجموعة الكاملة', 25]
+  };
+  var page = (location.pathname.split('/').filter(Boolean)[0] || 'home');
+  if (BOOKS[page]) fbq('track', 'ViewContent', { content_name: BOOKS[page][0], content_type: 'product', value: BOOKS[page][1], currency: 'USD' });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="whop.com/checkout/"]');
+    if (!a) return;
+    var p = /plan_[A-Za-z0-9]+/.exec(a.getAttribute('href') || ''), info = p && PLANS[p[0]];
+    fbq('track', 'InitiateCheckout', info ? { content_name: info[0], value: info[1], currency: 'USD' } : {});
+  }, true);
+})();
