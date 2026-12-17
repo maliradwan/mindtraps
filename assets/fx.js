@@ -21,22 +21,40 @@
   var tz = '';
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
   var cur = TZ[tz];
+  /* للتجربة فقط: أضف إلى الرابط ?cur=EGP لترى الموقع كما يراه زائر من مصر */
+  var test = /[?&]cur=([A-Za-z]{3})\b/.exec(location.search);
+  if (test && SYM[test[1].toUpperCase()]) cur = test[1].toUpperCase();
   if (!cur) return;
 
-  function fmt(v) {
-    var n = v >= 20 ? Math.round(v) : Math.round(v * 10) / 10;
-    return n.toLocaleString('en-US');
+  function rnd(v) { return v >= 20 ? Math.round(v) : Math.round(v * 10) / 10; }
+  /* تقبل رقماً واحداً، أو مجموعاً مثل 9+8-5: يُقرَّب كل سعر وحده ثم يُجمع، فتتطابق الأرقام الظاهرة */
+  function calc(expr, rate) {
+    var t = String(expr).match(/[+-]?[\d.]+/g) || [], sum = 0;
+    for (var i = 0; i < t.length; i++) {
+      var v = parseFloat(t[i]);
+      sum += (v < 0 ? -1 : 1) * rnd(Math.abs(v) * rate * MARKUP);
+    }
+    return Math.round(sum * 10) / 10;
+  }
+  function num(v) { return v.toLocaleString('en-US'); }
+  function money(v) {
+    return LATIN[cur]
+      ? '<bdi dir="ltr">' + SYM[cur] + num(v) + '</bdi>'
+      : '<bdi dir="ltr">' + num(v) + '</bdi> ' + SYM[cur];
   }
   function paint(rate, fromApi) {
     var els = document.querySelectorAll('.loc[data-usd]');
     for (var i = 0; i < els.length; i++) {
-      var usd = parseFloat(els[i].getAttribute('data-usd'));
-      if (!usd) continue;
-      var num = fmt(usd * rate * MARKUP);
-      els[i].innerHTML = LATIN[cur]
-        ? 'حوالي <bdi dir="ltr">' + SYM[cur] + num + '</bdi> بعملتك'
-        : 'حوالي <bdi dir="ltr">' + num + '</bdi> ' + SYM[cur] + ' بعملتك';
+      var e = els[i], v = calc(e.getAttribute('data-usd'), rate);
+      if (!v) continue;
+      var h = money(v), old = e.getAttribute('data-old');
+      if (e.hasAttribute('data-paren')) h = '(' + h + ')';
+      else if (!e.hasAttribute('data-bare')) h = 'حوالي ' + h;
+      if (old) h += ' بدلاً من <s>' + money(calc(old, rate)) + '</s>';
+      else if (!e.hasAttribute('data-short') && !e.hasAttribute('data-bare') && !e.hasAttribute('data-paren')) h += ' بعملتك';
+      e.innerHTML = h;
     }
+    var note = document.getElementById('fxnote'); if (note) note.hidden = false;
     if (fromApi) { var c = document.getElementById('fxcredit'); if (c) c.hidden = false; }
   }
 

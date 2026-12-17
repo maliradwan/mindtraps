@@ -183,6 +183,17 @@ a{text-decoration:none;color:inherit}
 .loc:empty{display:none}
 .bshot{width:100%;border-radius:20px;border:1px solid var(--line);display:block;margin:0 auto 24px;box-shadow:0 22px 60px rgba(0,0,0,.6)}
 .gal img,.bshot{height:auto}
+.cta .loc{color:#5a3a06;font-size:.86em;font-weight:800;margin-top:2px;line-height:1.5}
+.cta .loc s{color:#8a5a10}
+.sticky b .loc{font-size:.86rem;margin-top:0;line-height:1.5}
+.loc.in{display:inline;margin:0 8px 0 0;font-size:.86em}
+.loc.in:empty{display:none}
+.save .loc.in{color:#fff;margin:0;font-size:1em}
+.pv{text-align:left}
+.pv .loc{margin-top:2px;font-size:.88rem;white-space:nowrap}
+.mp{display:none}
+@media(max-width:560px){.sticky .cta{padding:10px 18px}.mp{display:block;font-size:.95rem;line-height:1.5}
+.mp .loc{display:inline;margin:0 6px 0 0}}
 </style>
 </head>
 <body>
@@ -262,17 +273,17 @@ a{text-decoration:none;color:inherit}
     <img class="bshot" width="1280" height="720" src="img/bundle.jpg" alt="المجموعة الكاملة — فِخاخ العقل" loading="lazy">
     <div class="price">
       <div class="vlist">
-        <div><span>عقلك يكره الغِنى</span><b><bdi class="usd">$9</bdi></b></div>
-        <div><span>العقل الذي لا ينام</span><b><bdi class="usd">$8</bdi></b></div>
-        <div><span>تسعون يوماً بلا شاشة</span><b><bdi class="usd">$8</bdi></b></div>
-        <div><span>فنّ قراءة الناس</span><b><bdi class="usd">$7</bdi></b></div>
-        <div><span>قوانين الاستجابة</span><b><bdi class="usd">$7</bdi></b></div>
-        <div class="sum"><span>مجموعها لو اشتريتها منفردة</span><b><bdi class="usd">$39</bdi></b></div>
+        <div><span>عقلك يكره الغِنى</span><b><bdi class="usd">$9</bdi><span class="loc in" data-usd="9" data-bare></span></b></div>
+        <div><span>العقل الذي لا ينام</span><b><bdi class="usd">$8</bdi><span class="loc in" data-usd="8" data-bare></span></b></div>
+        <div><span>تسعون يوماً بلا شاشة</span><b><bdi class="usd">$8</bdi><span class="loc in" data-usd="8" data-bare></span></b></div>
+        <div><span>فنّ قراءة الناس</span><b><bdi class="usd">$7</bdi><span class="loc in" data-usd="7" data-bare></span></b></div>
+        <div><span>قوانين الاستجابة</span><b><bdi class="usd">$7</bdi><span class="loc in" data-usd="7" data-bare></span></b></div>
+        <div class="sum"><span>مجموعها لو اشتريتها منفردة</span><b><bdi class="usd">$39</bdi><span class="loc in" data-usd="9+8+8+7+7" data-bare></span></b></div>
       </div>
       <span class="old2"><s><bdi class="usd">$31.25</bdi></s></span>
       <div class="new"><bdi class="usd">$25</bdi> <small>للخمسة</small></div>
-      <div class="loc" data-usd="25"></div>
-      <span class="save">خصم 20% · وأقل بـ <bdi class="usd">$14</bdi> من شرائها منفردة</span>
+      <div class="loc" data-usd="25" data-old="31.25" data-short></div>
+      <span class="save">خصم 20% · وأقل بـ <bdi class="usd">$14</bdi> <span class="loc in" data-usd="9+8+8+7+7-25" data-paren></span> من شرائها منفردة</span>
       <a class="cta big" href="https://whop.com/checkout/plan_9YX1vvuvZfA19" style="margin-top:22px">ادفع الآن واستلم الخمسة فوراً</a>
       <p class="paynote">🔒 دفع آمن بالبطاقة البنكية أو أبل باي أو جوجل باي، ويظهر لك السعر بعملة بلدك.<br>تُفتح لك الكتب فور الدفع، ويصلك رابطها على بريدك، وتبقى في حسابك تعود إليها متى شئت.</p>
     </div>
@@ -282,12 +293,13 @@ a{text-decoration:none;color:inherit}
 <footer>
   <p>محمد علي رضوان · جميع الحقوق محفوظة 2026</p>
   <p style="margin-top:6px">info@mindtraps.online</p>
-  <p id="fxcredit" hidden style="margin-top:10px;font-size:.78rem">الأسعار بعملة بلدك تقريبية، والسعر النهائي يظهر لك عند الدفع.<br><a href="https://www.exchangerate-api.com" rel="noopener" style="text-decoration:underline">Rates By Exchange Rate API</a></p>
+  <p id="fxnote" hidden style="margin-top:10px;font-size:.78rem">الأسعار بعملة بلدك تقريبية، والسعر النهائي يظهر لك عند الدفع.</p>
+  <p id="fxcredit" hidden style="margin-top:4px;font-size:.78rem"><a href="https://www.exchangerate-api.com" rel="noopener" style="text-decoration:underline">Rates By Exchange Rate API</a></p>
 </footer>
 
 <div class="sticky" id="sticky">
-  <b>الخمسة بـ <bdi class="usd">$25</bdi> بدلاً من <s><bdi class="usd">$31.25</bdi></s></b>
-  <a class="cta" href="https://whop.com/checkout/plan_9YX1vvuvZfA19">خذ المكتبة كاملة</a>
+  <b>الخمسة بـ <bdi class="usd">$25</bdi> بدلاً من <s><bdi class="usd">$31.25</bdi></s><span class="loc" data-usd="25" data-old="31.25" data-short></span></b>
+  <a class="cta" href="https://whop.com/checkout/plan_9YX1vvuvZfA19">خذ المكتبة كاملة<span class="mp"><bdi class="usd">$25</bdi><span class="loc" data-usd="25" data-short></span></span></a>
 </div>
 
 <script>
@@ -297,6 +309,6 @@ addEventListener('scroll',()=>{
   st.classList.toggle('on', scrollY>innerHeight*0.5 && !(r.top<innerHeight && r.bottom>0));
 },{passive:true});
 </script>
-<script src="assets/fx.js" defer></script>
+<script src="assets/fx.js?v=2" defer></script>
 </body>
 </html>
