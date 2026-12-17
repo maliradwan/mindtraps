@@ -10,10 +10,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image" content="https://mindtraps.online/img/og-home.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://mindtraps.online/">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
 <meta name="theme-color" content="#080411">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -164,6 +168,7 @@ a{text-decoration:none;color:inherit}
 .card p{color:#ded2f2;font-size:.94rem;line-height:1.75}
 .card .price{color:var(--gold);font-weight:900;margin-top:10px;border:none;padding:0;background:none;box-shadow:none;border-radius:0;text-align:right;font-size:1.12rem}
 .card .price s{font-size:.9rem;margin-right:6px}
+.card .price .loc{font-size:.82rem;margin-top:2px}
 .pill{display:inline-block;padding:5px 14px;border-radius:999px;font-size:.8rem;font-weight:800;margin-bottom:8px}
 .pill.on{background:var(--green);color:#03150d}
 .pill.off{background:rgba(255,255,255,.08);color:var(--mut);border:1px solid var(--line)}
@@ -173,7 +178,11 @@ a{text-decoration:none;color:inherit}
 .old2{display:block;color:#b7a4d6;font-size:1.15rem;font-weight:700;margin-bottom:2px}
 .old2 s{text-decoration-color:var(--red);text-decoration-thickness:2px}
 .cur{font-size:.42em;font-weight:800}
+.usd{unicode-bidi:isolate;direction:ltr}
+.loc{display:block;color:var(--mut);font-size:.95rem;font-weight:700;margin-top:6px}
+.loc:empty{display:none}
 .bshot{width:100%;border-radius:20px;border:1px solid var(--line);display:block;margin:0 auto 24px;box-shadow:0 22px 60px rgba(0,0,0,.6)}
+.gal img,.bshot{height:auto}
 </style>
 </head>
 <body>
@@ -197,9 +206,9 @@ a{text-decoration:none;color:inherit}
       <div>
         <span class="pill on">متاح الآن</span>
         <h3>عقلك يكره الغِنى</h3>
-        <div class="sub">33 فخاً نفسياً يُبقيك فقيراً وأنت لا تدري</div>
-        <p>33 فخاً نفسياً يعمل ضدك كل يوم وأنت لا تراه — ولكل واحد منها مضادّ عملي تنفّذه اليوم لا غداً.</p>
-        <div class="price">9 دولارات <s style="color:#8b7aa8;font-weight:600">11.25</s></div>
+        <div class="sub">راتبك يزيد… ومدخراتك لا تتحرك.</div>
+        <p>ليس لأنك مسرف. 33 فخاً نفسياً، ولكل فخ مضادّ تنفّذه اليوم.</p>
+        <div class="price"><bdi class="usd">$9</bdi> <s style="color:#8b7aa8;font-weight:600"><bdi class="usd">$11.25</bdi></s><span class="loc" data-usd="9"></span></div>
       </div>
     </a>
     <a class="card" href="people/">
@@ -207,9 +216,9 @@ a{text-decoration:none;color:inherit}
       <div>
         <span class="pill on">متاح الآن</span>
         <h3>فنّ قراءة الناس</h3>
-        <div class="sub">أربعون إشارة صامتة تكشف ما لا يُقال</div>
-        <p>خطّ الأساس، والعنقود، والسياق — ثم أربعون إشارة في الوجه والجسد والصوت واللغة، بمنهج يعلّمك التحقق قبل الحكم.</p>
-        <div class="price">7 دولارات <s style="color:#8b7aa8;font-weight:600">8.75</s></div>
+        <div class="sub">قال كلاماً معقولاً… فلماذا لم تطمئن؟</div>
+        <p>40 إشارة في الوجه والصوت والكلمات، وكيف تتحقق منها قبل أن تحكم.</p>
+        <div class="price"><bdi class="usd">$7</bdi> <s style="color:#8b7aa8;font-weight:600"><bdi class="usd">$8.75</bdi></s><span class="loc" data-usd="7"></span></div>
       </div>
     </a>
     <a class="card" href="ai/">
@@ -217,9 +226,9 @@ a{text-decoration:none;color:inherit}
       <div>
         <span class="pill on">متاح الآن</span>
         <h3>العقل الذي لا ينام</h3>
-        <div class="sub">كيف تدير حياتك ومشاريعك بجيش من المساعدين الأذكياء</div>
-        <p>أربعون أمراً جاهزاً تنسخها وتلصقها اليوم، وطريقة تبني بها نظاماً يعمل عنك — بلا خبرة تقنية ولا اشتراك مدفوع.</p>
-        <div class="price">8 دولارات <s style="color:#8b7aa8;font-weight:600">10</s></div>
+        <div class="sub">ينتهي يومك وقائمة مهامك كما هي؟</div>
+        <p>40 أمراً جاهزاً تنسخها، وموظفون رقميون يعملون عنك، بلا خبرة تقنية.</p>
+        <div class="price"><bdi class="usd">$8</bdi> <s style="color:#8b7aa8;font-weight:600"><bdi class="usd">$10</bdi></s><span class="loc" data-usd="8"></span></div>
       </div>
     </a>
     <a class="card" href="screen/">
@@ -227,9 +236,9 @@ a{text-decoration:none;color:inherit}
       <div>
         <span class="pill on">متاح الآن</span>
         <h3>تسعون يوماً بلا شاشة</h3>
-        <div class="sub">البرنامج الذي يعيد إليك عقلك المسروق</div>
-        <p>عقلك لم يضعف، بل سُرق منك بتصميم متعمد. ثلاث مراحل وتسعون مهمة يومية تستعيده بها خطوة خطوة.</p>
-        <div class="price">8 دولارات <s style="color:#8b7aa8;font-weight:600">10</s></div>
+        <div class="sub">تفتح الهاتف قبل أن تقرر فتحه.</div>
+        <p>ليس ضعفاً منك، بل تصميم متعمد. 90 مهمة يومية تستعيد بها تركيزك.</p>
+        <div class="price"><bdi class="usd">$8</bdi> <s style="color:#8b7aa8;font-weight:600"><bdi class="usd">$10</bdi></s><span class="loc" data-usd="8"></span></div>
       </div>
     </a>
     <a class="card" href="dua/">
@@ -237,9 +246,9 @@ a{text-decoration:none;color:inherit}
       <div>
         <span class="pill on">متاح الآن</span>
         <h3>قوانين الاستجابة</h3>
-        <div class="sub">لماذا يُستجاب لأناسٍ ولا يُستجاب لآخرين</div>
-        <p>تسعة قوانين تفصل بين من يُستجاب له ومن لا يُستجاب — وسبعة موانع أكثرها في يدك أنت.</p>
-        <div class="price">7 دولارات <s style="color:#8b7aa8;font-weight:600">8.75</s></div>
+        <div class="sub">دعوتَ كثيراً… فلماذا لم يتغيّر شيء؟</div>
+        <p>9 قوانين و7 موانع، أكثرها في يدك أنت.</p>
+        <div class="price"><bdi class="usd">$7</bdi> <s style="color:#8b7aa8;font-weight:600"><bdi class="usd">$8.75</bdi></s><span class="loc" data-usd="7"></span></div>
       </div>
     </a>
     </div>
@@ -250,19 +259,20 @@ a{text-decoration:none;color:inherit}
   <div class="wrap" style="max-width:720px">
     <h2 class="t">أو خذ <span class="g">المكتبة كاملة</span></h2>
     <p class="lead">الكتب الخمسة، كل كتاب بنسختيه العربية والإنجليزية، ومعها أدوات الكتاب الأول للطباعة.</p>
-    <img class="bshot" src="img/bundle.jpg" alt="المجموعة الكاملة — فِخاخ العقل" loading="lazy">
+    <img class="bshot" width="1280" height="720" src="img/bundle.jpg" alt="المجموعة الكاملة — فِخاخ العقل" loading="lazy">
     <div class="price">
       <div class="vlist">
-        <div><span>عقلك يكره الغِنى</span><b>9 دولارات</b></div>
-        <div><span>العقل الذي لا ينام</span><b>8 دولارات</b></div>
-        <div><span>تسعون يوماً بلا شاشة</span><b>8 دولارات</b></div>
-        <div><span>فنّ قراءة الناس</span><b>7 دولارات</b></div>
-        <div><span>قوانين الاستجابة</span><b>7 دولارات</b></div>
-        <div class="sum"><span>مجموعها لو اشتريتها منفردة</span><b>39 دولاراً</b></div>
+        <div><span>عقلك يكره الغِنى</span><b><bdi class="usd">$9</bdi></b></div>
+        <div><span>العقل الذي لا ينام</span><b><bdi class="usd">$8</bdi></b></div>
+        <div><span>تسعون يوماً بلا شاشة</span><b><bdi class="usd">$8</bdi></b></div>
+        <div><span>فنّ قراءة الناس</span><b><bdi class="usd">$7</bdi></b></div>
+        <div><span>قوانين الاستجابة</span><b><bdi class="usd">$7</bdi></b></div>
+        <div class="sum"><span>مجموعها لو اشتريتها منفردة</span><b><bdi class="usd">$39</bdi></b></div>
       </div>
-      <span class="old2"><s>31.25 دولار</s></span>
-      <div class="new">25 <small>دولاراً للخمسة</small></div>
-      <span class="save">خصم 20% · وأقل بـ 14 دولاراً من شرائها منفردة</span>
+      <span class="old2"><s><bdi class="usd">$31.25</bdi></s></span>
+      <div class="new"><bdi class="usd">$25</bdi> <small>للخمسة</small></div>
+      <div class="loc" data-usd="25"></div>
+      <span class="save">خصم 20% · وأقل بـ <bdi class="usd">$14</bdi> من شرائها منفردة</span>
       <a class="cta big" href="https://whop.com/checkout/plan_9YX1vvuvZfA19" style="margin-top:22px">ادفع الآن واستلم الخمسة فوراً</a>
       <p class="paynote">🔒 دفع آمن بالبطاقة البنكية أو أبل باي أو جوجل باي، ويظهر لك السعر بعملة بلدك.<br>تُفتح لك الكتب فور الدفع، ويصلك رابطها على بريدك، وتبقى في حسابك تعود إليها متى شئت.</p>
     </div>
@@ -272,10 +282,11 @@ a{text-decoration:none;color:inherit}
 <footer>
   <p>محمد علي رضوان · جميع الحقوق محفوظة 2026</p>
   <p style="margin-top:6px">info@mindtraps.online</p>
+  <p id="fxcredit" hidden style="margin-top:10px;font-size:.78rem">الأسعار بعملة بلدك تقريبية، والسعر النهائي يظهر لك عند الدفع.<br><a href="https://www.exchangerate-api.com" rel="noopener" style="text-decoration:underline">Rates By Exchange Rate API</a></p>
 </footer>
 
 <div class="sticky" id="sticky">
-  <b>الخمسة بـ 25 دولاراً بدلاً من 31.25</b>
+  <b>الخمسة بـ <bdi class="usd">$25</bdi> بدلاً من <s><bdi class="usd">$31.25</bdi></s></b>
   <a class="cta" href="https://whop.com/checkout/plan_9YX1vvuvZfA19">خذ المكتبة كاملة</a>
 </div>
 
@@ -286,5 +297,6 @@ addEventListener('scroll',()=>{
   st.classList.toggle('on', scrollY>innerHeight*0.5 && !(r.top<innerHeight && r.bottom>0));
 },{passive:true});
 </script>
+<script src="assets/fx.js" defer></script>
 </body>
 </html>

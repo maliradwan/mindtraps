@@ -8,10 +8,14 @@
 <meta property="og:title" content="لست فاشلاً في إدارة مالك. دماغك مبرمَج ضدك.">
 <meta property="og:description" content="33 فخاً نفسياً يعمل ضدك كل يوم وأنت لا تراه — ولكل واحد منها مضادّ عملي تنفّذه اليوم لا غداً.">
 <meta property="og:image" content="https://mindtraps.online/money/img/hero.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://mindtraps.online/money/">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
 <link rel="apple-touch-icon" href="../img/favicon.png">
 <meta name="theme-color" content="#080411">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -146,6 +150,10 @@ footer{text-align:center;padding:44px 20px;color:#9788b5;font-size:.88rem;border
 .old2{display:block;color:#b7a4d6;font-size:1.15rem;font-weight:700;margin-bottom:2px}
 .old2 s{text-decoration-color:var(--red);text-decoration-thickness:2px}
 .cur{font-size:.42em;font-weight:800}
+.usd{unicode-bidi:isolate;direction:ltr}
+.loc{display:block;color:var(--mut);font-size:.95rem;font-weight:700;margin-top:6px}
+.loc:empty{display:none}
+.gal img,.bshot{height:auto}
 </style>
 </head>
 <body>
@@ -156,7 +164,7 @@ footer{text-align:center;padding:44px 20px;color:#9788b5;font-size:.88rem;border
     <img class="shot" src="img/cover.jpg" alt="عقلك يكره الغِنى">
     <h1><span>لست فاشلاً في إدارة مالك.</span><span class="g">دماغك مبرمَج ضدك.</span></h1>
     <p class="sub">33 فخاً نفسياً يعمل ضدك كل يوم وأنت لا تراه — ولكل واحد منها مضادّ عملي تنفّذه اليوم لا غداً.</p>
-    <a class="cta big" href="https://whop.com/checkout/plan_7P6MW0h7WLnxi">اشترِ الآن — 9 دولارات بدلاً من <s style="color:#8a5a10">11.25</s></a>
+    <a class="cta big" href="https://whop.com/checkout/plan_7P6MW0h7WLnxi">اشترِ الآن — <bdi class="usd">$9</bdi> بدلاً من <s style="color:#8a5a10"><bdi class="usd">$11.25</bdi></s></a>
     <div class="trust"><span>78 صفحة</span><span>نسختان: عربية وإنجليزية</span><span>خطة 14 يوماً</span><span>يصلك فور الدفع</span></div>
   </div>
 </header>
@@ -199,10 +207,10 @@ footer{text-align:center;padding:44px 20px;color:#9788b5;font-size:.88rem;border
     <h2 class="t">افتح الكتاب <span class="g">قبل أن تشتريه</span></h2>
     <p class="lead">هذه صفحات حقيقية من الداخل، بلا تجميل. اقرأها وقرّر بنفسك.</p>
     <div class="gal">
-      <img src="img/p1.jpg" alt="من داخل الكتاب">
-      <img src="img/p2.jpg" alt="من داخل الكتاب">
-      <img src="img/p3.jpg" alt="من داخل الكتاب">
-      <img src="img/p4.jpg" alt="من داخل الكتاب">
+      <img loading="lazy" decoding="async" width="1100" height="1100" src="img/p1.jpg" alt="من داخل الكتاب">
+      <img loading="lazy" decoding="async" width="1100" height="1100" src="img/p2.jpg" alt="من داخل الكتاب">
+      <img loading="lazy" decoding="async" width="1100" height="1100" src="img/p3.jpg" alt="من داخل الكتاب">
+      <img loading="lazy" decoding="async" width="1100" height="1100" src="img/p4.jpg" alt="من داخل الكتاب">
     </div>
   </div>
 </section>
@@ -228,9 +236,10 @@ footer{text-align:center;padding:44px 20px;color:#9788b5;font-size:.88rem;border
         <div><span>خريطة الأفخاخ الثلاثة والثلاثين — للطباعة</span><b class="ok">✓</b></div>
         <div><span>بطاقة الميدان — الأسئلة السبعة</span><b class="ok">✓</b></div>
         <div><span>جدول متابعة الأربعة عشر يوماً</span><b class="ok">✓</b></div>
-        <div class="sum"><span>السعر قبل الخصم</span><b class="strike">11.25 دولار</b></div>
+        <div class="sum"><span>السعر قبل الخصم</span><b class="strike"><bdi class="usd">$11.25</bdi></b></div>
       </div>
-      <div class="new">9 <small>دولارات فقط</small></div>
+      <div class="new"><bdi class="usd">$9</bdi> <small>فقط</small></div>
+      <div class="loc" data-usd="9"></div>
       <span class="save">خصم 20% لفترة الإطلاق</span>
 
       
@@ -240,7 +249,7 @@ footer{text-align:center;padding:44px 20px;color:#9788b5;font-size:.88rem;border
 
     <div class="card" style="margin-top:28px;text-align:center">
       <p style="color:var(--gold);font-weight:900;font-size:1.15rem;margin-bottom:8px">أم تريد المكتبة كاملة؟</p>
-      <p style="color:#e2d8f2">الكتب الخمسة، كل كتاب بنسختيه العربية والإنجليزية: <b class="g">25 دولاراً</b> بدلاً من <s>31.25</s></p>
+      <p style="color:#e2d8f2">الكتب الخمسة، كل كتاب بنسختيه العربية والإنجليزية: <b class="g"><bdi class="usd">$25</bdi></b> بدلاً من <s><bdi class="usd">$31.25</bdi></s></p>
       <a class="cta" href="../#bundle" style="margin-top:16px;animation:none">شاهد الحزمة الكاملة</a>
     </div>
   </div>
@@ -264,10 +273,11 @@ footer{text-align:center;padding:44px 20px;color:#9788b5;font-size:.88rem;border
   <p>محمد علي رضوان · جميع الحقوق محفوظة 2026</p>
   <p style="margin-top:6px">info@mindtraps.online</p>
   <p style="margin-top:10px">هذا الكتاب تعليمي عام، وليس استشارة مالية أو استثمارية.</p>
+  <p id="fxcredit" hidden style="margin-top:10px;font-size:.78rem">الأسعار بعملة بلدك تقريبية، والسعر النهائي يظهر لك عند الدفع.<br><a href="https://www.exchangerate-api.com" rel="noopener" style="text-decoration:underline">Rates By Exchange Rate API</a></p>
 </footer>
 
 <div class="sticky" id="sticky">
-  <b>9 دولارات بدلاً من 11.25</b>
+  <b><bdi class="usd">$9</bdi> بدلاً من <s><bdi class="usd">$11.25</bdi></s></b>
   <a class="cta" href="https://whop.com/checkout/plan_7P6MW0h7WLnxi">اشترِ الآن واستلمه فوراً</a>
 </div>
 
@@ -278,5 +288,6 @@ addEventListener('scroll',()=>{
   st.classList.toggle('on', scrollY>innerHeight*0.6 && !(r.top<innerHeight && r.bottom>0));
 },{passive:true});
 </script>
+<script src="../assets/fx.js" defer></script>
 </body>
 </html>
