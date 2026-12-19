@@ -21,7 +21,7 @@
     plan_Hd3B9xXvNoBkl: ['ترقية المجموعة بعد عقلك يكره الغنى', 16]
   };
   var page = (location.pathname.split('/').filter(Boolean)[0] || 'home');
-  if (BOOKS[page] && !/thanks/.test(location.pathname)) fbq('track', 'ViewContent', { content_name: BOOKS[page][0], content_type: 'product', value: BOOKS[page][1], currency: 'USD' });
+  if (BOOKS[page] && !document.querySelector('meta[name="robots"][content*="noindex"]')) fbq('track', 'ViewContent', { content_name: BOOKS[page][0], content_type: 'product', value: BOOKS[page][1], currency: 'USD' });
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="whop.com/checkout/"]');
