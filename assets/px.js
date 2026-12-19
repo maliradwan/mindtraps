@@ -17,10 +17,11 @@
   var PLANS = {
     plan_7P6MW0h7WLnxi: ['عقلك يكره الغنى', 9], plan_8Aelw6xgkN47I: ['العقل الذي لا ينام', 8],
     plan_9gefyDljAxVpw: ['تسعون يوماً بلا شاشة', 8], plan_cdCmxdbfKqxKV: ['فن قراءة الناس', 7],
-    plan_0o8S1shtTj58W: ['قوانين الاستجابة', 7], plan_9YX1vvuvZfA19: ['المجموعة الكاملة', 25]
+    plan_0o8S1shtTj58W: ['قوانين الاستجابة', 7], plan_9YX1vvuvZfA19: ['المجموعة الكاملة', 25],
+    plan_Hd3B9xXvNoBkl: ['ترقية المجموعة بعد عقلك يكره الغنى', 16]
   };
   var page = (location.pathname.split('/').filter(Boolean)[0] || 'home');
-  if (BOOKS[page]) fbq('track', 'ViewContent', { content_name: BOOKS[page][0], content_type: 'product', value: BOOKS[page][1], currency: 'USD' });
+  if (BOOKS[page] && !/thanks/.test(location.pathname)) fbq('track', 'ViewContent', { content_name: BOOKS[page][0], content_type: 'product', value: BOOKS[page][1], currency: 'USD' });
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="whop.com/checkout/"]');
