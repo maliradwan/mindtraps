@@ -44,7 +44,7 @@
     bar.innerHTML = '<div class="w"><div class="t">منذ أن حسبت رقمك ' + when + '، تسرّب منك نحو ' +
       '<b><bdi dir="ltr" id="mtlbN">0</bdi> ' + short + '</b><small>والرقم يكبر كل يوم ما دامت الأفخاخ نفسها تعمل.</small></div>' +
       '<a href="' + href + '" data-value="9">أوقفه الآن بـ <bdi dir="ltr">$9</bdi></a></div>' +
-      '<button type="button" aria-label="إغلاق">×</button>';
+      '<button type="button" aria-label="إغلاق الشريط">×</button>';
     document.body.insertBefore(bar, document.body.firstChild);
     requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add('on'); }); });
 
@@ -62,9 +62,9 @@
       try { sessionStorage.setItem('mt_lb_x', '1'); } catch (e) {}
     };
     bar.querySelector('a').addEventListener('click', function () {
-      if (window.fbq) fbq('trackCustom', 'LeakReturnClick', { days: n });
+      if (window.fbq) fbq('trackCustom', 'LeakReturnClick');
     });
-    if (window.fbq) fbq('trackCustom', 'LeakReturnSeen', { days: n, lost_usd: Math.round(d.usd / 365 * days) });
+    if (window.fbq) fbq('trackCustom', 'LeakReturnSeen');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

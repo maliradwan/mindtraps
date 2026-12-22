@@ -1,6 +1,8 @@
 /* بكسل ميتا: الزيارات، ومشاهدة صفحة الكتاب، والضغط على الدفع.
    الشراء نفسه يسجّله ووب ببكسله، فلا يُرسل من هنا حتى لا يُحسب مرتين. */
 (function () {
+  /* من أوقف القياس من صفحة الخصوصية، أو فعّل إشارة الخصوصية في متصفحه، لا يُحمَّل له شيء */
+  try { if (navigator.globalPrivacyControl || localStorage.getItem('mt_noads') === '1') return; } catch (e) {}
   var ID = '2213695362536891';
   !function (f, b, e, v, n, t, s) {
     if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) };

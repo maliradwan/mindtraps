@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الخصوصية — فِخاخ العقل</title>
+<meta name="description" content="ما الذي يحفظه موقع فِخاخ العقل على جهازك، وما الذي يصل إلى جهات أخرى، وكيف توقفه.">
+<link rel="canonical" href="https://mindtraps.online/privacy/">
+<meta property="og:title" content="الخصوصية — فِخاخ العقل">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mindtraps.online/privacy/">
+<meta property="og:image" content="https://mindtraps.online/img/og-home.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<meta name="theme-color" content="#080411">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',system-ui,sans-serif;background:linear-gradient(180deg,#1d0f33 0,#080411 520px) #080411;color:#e9dcff;line-height:1.95;font-size:17px}
+main{max-width:720px;margin:0 auto;padding:30px 18px 50px}
+a{color:#ffd36e}
+.logo{display:inline-block;color:#ffd36e;font-weight:900;font-size:1.15rem;text-decoration:none;margin-bottom:26px}
+h1{color:#fff;font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.4;font-weight:900}
+h2{color:#ffd36e;font-size:1.2rem;font-weight:900;margin:28px 0 6px}
+ul{padding-inline-start:22px}
+li{margin-bottom:8px}
+b{color:#fff}
+.box{margin-top:14px;background:#1e1238;border:1px solid #4a2f72;border-radius:16px;padding:18px}
+button{font:inherit;font-weight:900;border:0;border-radius:12px;padding:12px 20px;margin-top:12px;cursor:pointer;background:#ffd36e;color:#2a1800}
+button.sec{background:transparent;color:#ffd36e;border:1px solid #ffd36e;margin-inline-start:8px}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.up{color:#c3b2e0;font-size:.9rem;margin-top:30px}
+</style>
+</head>
+<body>
+<main>
+<a class="logo" href="../">فِخاخ العقل</a>
+<h1>الخصوصية، بلا لفّ</h1>
+<p style="margin-top:10px">الموقع بلا تسجيل وبلا حسابات. هذه كل المعلومات التي يتعامل معها، وأين تذهب.</p>
+
+<h2>ما يبقى على جهازك أنت</h2>
+<ul>
+<li><b>نتيجة الحاسبة:</b> المبلغ التقديري وتاريخه وعملتك. نستعملها لنعرض لك رقمك إن عدت. لا نرسل إجاباتك ولا المبلغ إلى أي جهة.</li>
+<li><b>سعر الصرف:</b> يُحفظ حتى 12 ساعة كي لا يُطلب في كل صفحة.</li>
+<li><b>رمز المسوّق:</b> إن دخلت من رابط أحد شركائنا، يُحفظ رمزه 30 يوماً ليُحتسب له ما تشتريه.</li>
+<li><b>علامة الشراء:</b> بعد الدفع نحفظ أنك اشتريت، حتى لا نعرض عليك تذكير الحاسبة.</li>
+</ul>
+
+<h2>ما يصل إلى جهات أخرى</h2>
+<ul>
+<li><b>ميتا (فيسبوك وإنستغرام):</b> نستعمل بكسل ميتا لقياس الإعلانات. يصلها أنك زرت صفحة، أو ضغطت زر الدفع واسم الكتاب وسعره، أو أكملت الحاسبة. وتصلها تلقائياً بيانات المتصفح وعنوان الشبكة. لا يصلها رقمك ولا إجاباتك في الحاسبة.</li>
+<li><b>ووب:</b> الدفع كله يتم في صفحتهم. لا تمر بيانات بطاقتك على موقعنا ولا نراها. ونرى في حساب المتجر بيانات الطلب التي تعرضها ووب، كالبريد والكتاب.</li>
+<li><b>خطوط جوجل، وخدمة أسعار الصرف (open.er-api.com)، واستضافة GitHub Pages:</b> يصلها عنوان الشبكة كأي موقع تفتحه، لتُرسل لك الصفحة.</li>
+</ul>
+
+<h2>أوقف القياس الإعلاني</h2>
+<div class="box">
+<p id="st" role="status">القياس الإعلاني يعمل الآن على هذا الجهاز.</p>
+<button type="button" id="tg">أوقف القياس على هذا الجهاز</button>
+<button type="button" class="sec" id="cl">امسح ما حفظه الموقع</button>
+</div>
+
+<h2>أسئلتك وطلباتك</h2>
+<p>لتسأل عن بياناتك أو تطلب حذفها، راسلنا: <a href="mailto:info@mindtraps.online">info@mindtraps.online</a></p>
+<p class="up">آخر تحديث: 22 ديسمبر 2026 · <a href="../">العودة إلى المكتبة</a></p>
+</main>
+<script>
+(function(){
+  var K='mt_noads', st=document.getElementById('st'), tg=document.getElementById('tg'), gpc=!!navigator.globalPrivacyControl;
+  function off(){ try{ return localStorage.getItem(K)==='1' }catch(e){ return false } }
+  function paint(){
+    if(gpc){ st.textContent='متصفحك يرسل إشارة الخصوصية العامة، فالقياس الإعلاني متوقف لديك تلقائياً.'; tg.hidden=true; return }
+    st.textContent=off()?'القياس الإعلاني متوقف على هذا الجهاز.':'القياس الإعلاني يعمل الآن على هذا الجهاز.';
+    tg.textContent=off()?'أعد تشغيل القياس':'أوقف القياس على هذا الجهاز';
+  }
+  tg.onclick=function(){ try{ off()?localStorage.removeItem(K):localStorage.setItem(K,'1'); paint() }catch(e){ st.textContent='متصفحك يمنع الحفظ، فاستعمل إعداداته لمنع التتبّع.' } };
+  document.getElementById('cl').onclick=function(){
+    try{ ['mt_leak','mt_fx_v1','mt_aff','mt_bought'].forEach(function(k){ localStorage.removeItem(k) }); sessionStorage.removeItem('mt_lb_x'); st.textContent='مُسح كل ما حفظه الموقع على هذا الجهاز.' }
+    catch(e){ st.textContent='متصفحك يمنع الوصول إلى التخزين، فلا شيء محفوظ.' }
+  };
+  paint();
+})();
+</script>
+<script src="../assets/px.js?v=3" defer></script>
+</body>
+</html>
