@@ -3,7 +3,7 @@
 (function () {
   var path = location.pathname;
   try {
-    if (/thanks/.test(path)) { localStorage.setItem('mt_bought', '1'); return; }
+    if (/thanks/.test(path)) { if (!window.mtNoSale) localStorage.setItem('mt_bought', '1'); return; }
     if (localStorage.getItem('mt_bought') || sessionStorage.getItem('mt_lb_x')) return;
   } catch (e) { return; }
   if (/\/partners\//.test(path)) return;

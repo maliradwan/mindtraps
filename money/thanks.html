@@ -8,6 +8,13 @@
 <link rel="apple-touch-icon" href="../img/favicon.png">
 <meta name="theme-color" content="#080411">
 <meta name="robots" content="noindex">
+<script>
+/* نتيجة الدفع كما رجعت من ووب، ثم يُنظَّف العنوان من رقم العملية قبل أي قياس */
+(function(){var m=/[?&]status=([a-z_]+)/i.exec(location.search),s=m?m[1].toLowerCase():'',c='';
+if(/^(error|failed|failure|cancell?ed|declined|void)$/.test(s))c='fail';else if(/^(pending|processing|open|requires_action)$/.test(s))c='wait-pay';
+if(c){document.documentElement.className=c;window.mtNoSale=1}
+if(location.search)try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
@@ -112,22 +119,50 @@ h1{font-size:clamp(1.75rem,6vw,2.4rem);font-weight:900;line-height:1.35}
 @media (max-width:380px){.fan img{width:78px;height:117px}.fan{height:130px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="../assets/get.css?v=1">
 </head>
 <body>
 <main>
-  <section class="ok">
+  <section class="ok only-fail">
+    <h1>لم يكتمل الدفع.</h1>
+    <p>أرجعتك منصة الدفع قبل إتمام العملية، فلم يُفتح شيء. جرّب مرة أخرى، أو استعمل بطاقة أخرى.</p>
+    <a class="get" href="./">أعد المحاولة</a>
+    <div class="mail">خُصم المبلغ من بطاقتك؟ راسلنا على <a href="mailto:info@mindtraps.online" style="color:inherit">info@mindtraps.online</a> ونراجع طلبك.</div>
+  </section>
+  <section class="ok only-wait">
+    <h1>دفعك قيد المعالجة.</h1>
+    <p>بعض طرق الدفع تحتاج وقتاً. عندما يكتمل، تصلك رسالة من ووب على بريدك، وفيها زر يوصلك إلى ما اشتريته.</p>
+  </section>
+  <section class="ok only-ok">
     <div class="tick">✓</div>
     <h1>تمّ الدفع. كتابك ينتظرك.</h1>
-    <p>«عقلك يكره الغِنى» صار في حسابك الآن، بنسختيه العربية والإنجليزية.</p>
+    <p>«عقلك يكره الغِنى» صار لك، بنسختيه العربية والإنجليزية وأدواته.</p>
     <div class="win" id="win"></div>
-    <a class="get" href="https://whop.com/@me/settings/memberships/" target="_blank" rel="noopener">📖 استلم كتابك الآن</a>
-    <div class="mail">وصلتك أيضاً رسالة على بريدك فيها رابط الدخول.</div>
   </section>
+<section class="gt only-ok" id="get">
+<h2>ثلاث خطوات، ويصير كتابك على جهازك</h2>
+<p>حفظناه باسمك في حسابك على ووب (Whop)، المنصة التي دفعت من خلالها. تدخلها مرة، ويبقى كتابك فيها دائماً.</p>
+<a class="gt-b" href="https://whop.com/mindtraps/" target="_blank" rel="noopener">اضغط هنا لاستلام كتابك</a>
+<p class="gt-s">تُفتح في صفحة جديدة، وتبقى هذه الخطوات هنا أمامك.</p>
+<h3>ماذا تفعل بعد الضغط؟</h3>
+<ol>
+<li><div><b>اضغط Sign in</b><span>بلا كلمة سر. وإن كنت داخلاً من قبل، فانتقل إلى الخطوة 3.</span></div><div class="pic" aria-hidden="true"><i style="width:34px;height:34px;border-radius:9px"></i><i style="flex:1"></i><span class="ring" style="color:#fff;font-size:15px">Sign in</span></div></li>
+<li><div><b>اكتب بريد الشراء، ثم الرمز</b><span>البريد نفسه الذي دفعت به. يصلك عليه رمز، فانسخه إلى الصفحة.</span></div><div class="pic" aria-hidden="true"><span class="fld" style="font-size:15px">you@email.com</span><span class="fld cod" style="font-size:15px">••••••</span></div></li>
+<li><div><b>اختر كتابك</b><span>من قائمة المتجر اضغط «تنزيل كتاب عقلك يكره الغنى»، ثم نزّله على جهازك.</span></div><div class="pic lst" aria-hidden="true"><div class="hit"><u></u><span style='color:#1b1b1f;font-size:15px'>تنزيل كتاب عقلك يكره الغنى</span></div><div class=""><u></u><i style='width:150px'></i></div><div class=""><u></u><i style='width:120px'></i></div></div></li>
+</ol>
+<p class="cap">الرسوم للتوضيح، وقد يختلف المكان قليلاً على الجوال.</p>
+<details><summary>تعثرت في خطوة؟</summary>
+<p><b>لم يصل الرمز؟</b> انتظر دقيقة، ثم افحص الرسائل غير المرغوب فيها.</p>
+<p><b>ترى قفلاً بجانب الكتاب؟</b> دخلت ببريد آخر. سجّل الخروج، ثم ادخل ببريد الشراء.</p>
+<p><b>لا تذكر بريد الشراء؟</b> ابحث في بريدك عن رسالة من ووب عنوانها Order Confirmation. البريد الذي وصلت إليه هو بريد الشراء، وفي الرسالة زر يوصلك إلى مشترياتك.</p>
+<p><b>شيء آخر؟</b> راسلنا على <a href="mailto:info@mindtraps.online">info@mindtraps.online</a>، واذكر بريد الشراء.</p>
+</details>
+</section>
 
-  <div class="wait">قبل أن تغادر</div>
+  <div class="wait only-ok">بعد أن تستلم كتابك</div>
 
-  <section class="up" id="up">
-    <span class="badge"><i></i> عرض لا يظهر إلا في هذه الصفحة، بعد شرائك مباشرة</span>
+  <section class="up only-ok" id="up">
+    <span class="badge"><i></i> سعر خاص بمن اشترى الكتاب الأول</span>
     <h2>أوقفت اليوم تسرّب مالك.<br><span class="g">لكن الأفخاخ نفسها تسرق منك كل يوم أشياء أخرى.</span></h2>
     <p class="lead">انتباهك، وتركيزك، وقراءتك للناس، ودعاءك. أكمل السلسلة الآن بسعر الفرق فقط.</p>
 
@@ -158,14 +193,12 @@ h1{font-size:clamp(1.75rem,6vw,2.4rem);font-weight:900;line-height:1.35}
     <button class="no" id="no" type="button">لا شكراً، أكتفي بكتاب واحد الآن</button>
   </section>
 
-  <section class="steps">
-    <h3>كيف تصل إلى ملفاتك في أي وقت</h3>
-    <div><b>1 —</b> افتح الرسالة التي وصلت بريدك، واضغط رابط الدخول.</div>
-    <div><b>2 —</b> أو ادخل منصة الدفع بالبريد نفسه الذي دفعت به، وستجد كتبك في مشترياتك.</div>
-    <div><b>3 —</b> ابدأ الليلة بالاختبار الذاتي في «ملحق أ»، صفحة 69 من النسخة العربية، لتعرف أي الأفخاخ يحكمك أنت.</div>
+  <section class="steps only-ok">
+    <h3>من أين تبدأ؟</h3>
+    <div>ابدأ الليلة بالاختبار الذاتي في «ملحق أ»، صفحة 69 من النسخة العربية، لتعرف أي الأفخاخ يحكمك أنت.</div>
   </section>
 
-  <div class="foot">لم تجد الرسالة؟ افحص الرسائل غير المرغوب فيها، أو راسلنا: <a href="mailto:info@mindtraps.online">info@mindtraps.online</a><br><a href="../">العودة إلى المكتبة</a></div>
+  <div class="foot">تحتاج مساعدة؟ راسلنا: <a href="mailto:info@mindtraps.online">info@mindtraps.online</a><br><a href="../">العودة إلى المكتبة</a></div>
 </main>
 
 <script>
@@ -184,12 +217,12 @@ h1{font-size:clamp(1.75rem,6vw,2.4rem);font-weight:900;line-height:1.35}
     document.getElementById('up').classList.add('gone'); this.remove();
     if(window.fbq) fbq('trackCustom','UpsellDeclined',{offer:'bundle_upgrade_16'});
   };
-  window.addEventListener('load',function(){ if(window.fbq) fbq('trackCustom','UpsellSeen',{offer:'bundle_upgrade_16'}) });
+  window.addEventListener('load',function(){ if(window.fbq&&!window.mtNoSale) fbq('trackCustom','UpsellSeen',{offer:'bundle_upgrade_16'}) });
 })();
 </script>
 <script src="../assets/aff.js?v=3" defer></script>
 <script src="../assets/fx.js?v=3" defer></script>
-<script src="../assets/leak.js?v=3" defer></script>
+<script src="../assets/leak.js?v=4" defer></script>
 <script src="../assets/px.js?v=3" defer></script>
 </body>
 </html>

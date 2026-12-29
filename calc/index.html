@@ -245,12 +245,13 @@ button{font-family:inherit}
       <div class="ob">
         <img src="../img/money.jpg" alt="عقلك يكره الغِنى" width="92" height="138">
         <div>
-          <h3>هذه 3 أفخاخ فقط. <span class="g">في الكتاب 33 فخاً</span>، ولكل فخ مضادّ تنفّذه اليوم.</h3>
+          <h3>هذه ثلاثة أفخاخ فقط. <span class="g">في الكتاب 33 فخاً</span>، ولكل فخ مضادّ تنفّذه اليوم.</h3>
           <div class="pr"><bdi class="usd">$9</bdi> <s><bdi class="usd">$11.25</bdi></s><span class="loc" id="offerLoc"></span></div>
         </div>
       </div>
       <div class="loss" id="loss"></div>
       <a class="buy" id="buy" href="https://whop.com/checkout/plan_7P6MW0h7WLnxi" data-value="9" data-name="عقلك يكره الغنى">أوقف التسرّب: احصل على الكتاب الآن</a>
+      <a href="../money/#pick" style="display:block;margin-top:14px;color:#ffd36e;font-weight:800;text-underline-offset:6px">أو خذ معه خطة لراتبك بدولار واحد زيادة</a>
       <div class="trust">🔒 دفع آمن بالبطاقة أو أبل باي أو جوجل باي، ويُفتح لك الكتاب فور الدفع.<br>نسختان عربية وإنجليزية، ومع كل نسخة 3 أدوات للطباعة.</div>
     </div>
 
@@ -402,6 +403,9 @@ button{font-family:inherit}
     window._leak={loc:loc,usd:usd,trap:top1};
     var txt='اكتشفت أن نحو '+fmt(loc)+' '+SYM[shown]+' تتسرّب مني كل سنة دون أن أشعر 😳\nأكبر فخ عندي: «'+top1+'»\nاحسب رقمك في دقيقة: https://mindtraps.online/calc/';
     $('shareWa').href='https://wa.me/?text='+encodeURIComponent(txt);
+    /* من لا يتسرّب منه شيء يُذكر لا يُعرض عليه فخ ولا شراء */
+    var low=usd<30; document.querySelectorAll('#s-res .sec,#brk,#traps,#s-res .grow,#s-res .offer,#s-res .share').forEach(function(e){ e.style.display=low?'none':'' });
+    if(low) $('note').textContent='ممتاز: لا يتسرّب منك مبلغ يُذكر في هذه البنود الستة. بقي أن تعرف هل يكفي راتبك الشهر كله.';
     px('Lead',{content_name:'leak_calculator'});
     px('LeakCalcComplete',{},true);
   }
@@ -444,7 +448,7 @@ button{font-family:inherit}
 })();
 </script>
 <script src="../assets/aff.js?v=3" defer></script>
-<script src="../assets/leak.js?v=3" defer></script>
+<script src="../assets/leak.js?v=4" defer></script>
 <script src="../assets/px.js?v=3" defer></script>
 </body>
 </html>

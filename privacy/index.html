@@ -77,7 +77,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
     tg.textContent=off()?'أعد تشغيل القياس':'أوقف القياس على هذا الجهاز';
   }
   tg.onclick=function(){ try{ off()?localStorage.removeItem(K):localStorage.setItem(K,'1'); paint() }catch(e){ st.textContent='متصفحك يمنع الحفظ، فاستعمل إعداداته لمنع التتبّع.' } };
-  document.getElementById('cl').onclick=function(){
+  var sure=false; document.getElementById('cl').onclick=function(){
+    try{ if(!sure&&localStorage.getItem('mt_plan_key')){ sure=true; st.textContent='على هذا الجهاز خطة راتب مدفوعة، والمسح يغلقها. احفظها PDF أولاً، ثم اضغط مرة ثانية لتأكيد المسح.'; this.textContent='نعم، امسح كل شيء'; return } }catch(e){}
     try{ ['mt_leak','mt_fx_v1','mt_aff','mt_bought','mt_radar2','mt_plan2','mt_plan_key'].forEach(function(k){ localStorage.removeItem(k) }); sessionStorage.removeItem('mt_lb_x'); st.textContent='مُسح كل ما حفظه الموقع على هذا الجهاز.' }
     catch(e){ st.textContent='متصفحك يمنع الوصول إلى التخزين، فلا شيء محفوظ.' }
   };
