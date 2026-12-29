@@ -43,6 +43,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <h2>ما يبقى على جهازك أنت</h2>
 <ul>
 <li><b>نتيجة الحاسبة:</b> المبلغ التقديري وتاريخه وعملتك. نستعملها لنعرض لك رقمك إن عدت. لا نرسل إجاباتك ولا المبلغ إلى أي جهة.</li>
+<li><b>رادار الراتب:</b> أرقام راتبك ومصاريفك، وخطتك إن اشتريتها. كلها على جهازك وحده، ولا نرسلها إلى أي جهة ولا نحتفظ بنسخة منها. ملف الخطة يُصنع على جهازك أيضاً. زر «ابدأ من جديد» يمسح الأرقام.</li>
 <li><b>سعر الصرف:</b> يُحفظ حتى 12 ساعة كي لا يُطلب في كل صفحة.</li>
 <li><b>رمز المسوّق:</b> إن دخلت من رابط أحد شركائنا، يُحفظ رمزه 30 يوماً ليُحتسب له ما تشتريه.</li>
 <li><b>علامة الشراء:</b> بعد الدفع نحفظ أنك اشتريت، حتى لا نعرض عليك تذكير الحاسبة.</li>
@@ -50,7 +51,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 <h2>ما يصل إلى جهات أخرى</h2>
 <ul>
-<li><b>ميتا (فيسبوك وإنستغرام):</b> نستعمل بكسل ميتا لقياس الإعلانات. يصلها أنك زرت صفحة، أو ضغطت زر الدفع واسم الكتاب وسعره، أو أكملت الحاسبة. وتصلها تلقائياً بيانات المتصفح وعنوان الشبكة. لا يصلها رقمك ولا إجاباتك في الحاسبة.</li>
+<li><b>ميتا (فيسبوك وإنستغرام):</b> نستعمل بكسل ميتا لقياس الإعلانات. يصلها أنك زرت صفحة، أو ضغطت زر الدفع واسم الكتاب وسعره، أو أكملت الحاسبة أو الرادار. وتصلها تلقائياً بيانات المتصفح وعنوان الشبكة. لا يصلها رقمك ولا إجاباتك في الحاسبة ولا في الرادار، ولا يُحمَّل البكسل في صفحة الخطة المدفوعة.</li>
 <li><b>ووب:</b> الدفع كله يتم في صفحتهم. لا تمر بيانات بطاقتك على موقعنا ولا نراها. ونرى في حساب المتجر بيانات الطلب التي تعرضها ووب، كالبريد والكتاب.</li>
 <li><b>خطوط جوجل، وخدمة أسعار الصرف (open.er-api.com)، واستضافة GitHub Pages:</b> يصلها عنوان الشبكة كأي موقع تفتحه، لتُرسل لك الصفحة.</li>
 </ul>
@@ -64,7 +65,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 <h2>أسئلتك وطلباتك</h2>
 <p>لتسأل عن بياناتك أو تطلب حذفها، راسلنا: <a href="mailto:info@mindtraps.online">info@mindtraps.online</a></p>
-<p class="up">آخر تحديث: 22 ديسمبر 2026 · <a href="../">العودة إلى المكتبة</a></p>
+<p class="up">آخر تحديث: 29 ديسمبر 2026 · <a href="../">العودة إلى المكتبة</a></p>
 </main>
 <script>
 (function(){
@@ -77,7 +78,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
   }
   tg.onclick=function(){ try{ off()?localStorage.removeItem(K):localStorage.setItem(K,'1'); paint() }catch(e){ st.textContent='متصفحك يمنع الحفظ، فاستعمل إعداداته لمنع التتبّع.' } };
   document.getElementById('cl').onclick=function(){
-    try{ ['mt_leak','mt_fx_v1','mt_aff','mt_bought'].forEach(function(k){ localStorage.removeItem(k) }); sessionStorage.removeItem('mt_lb_x'); st.textContent='مُسح كل ما حفظه الموقع على هذا الجهاز.' }
+    try{ ['mt_leak','mt_fx_v1','mt_aff','mt_bought','mt_radar2','mt_plan2','mt_plan_key'].forEach(function(k){ localStorage.removeItem(k) }); sessionStorage.removeItem('mt_lb_x'); st.textContent='مُسح كل ما حفظه الموقع على هذا الجهاز.' }
     catch(e){ st.textContent='متصفحك يمنع الوصول إلى التخزين، فلا شيء محفوظ.' }
   };
   paint();

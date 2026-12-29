@@ -208,6 +208,10 @@ a{text-decoration:none;color:inherit}
 .leak p{color:var(--soft);font-weight:600;max-width:520px;margin:6px auto 18px}
 .leak .go{display:inline-block;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1800;font-weight:900;font-size:1.12rem;padding:15px 34px;border-radius:14px;animation:pulse 2.6s infinite}
 .leak .meta{color:var(--mut);font-size:.84rem;font-weight:700;margin-top:12px}
+.dd{display:grid;grid-template-columns:repeat(15,1fr);gap:6px;max-width:400px;margin:14px auto 12px}
+.dd i{aspect-ratio:1;border-radius:6px;background:#3ddc97}.dd i.b{background:var(--red)}
+.leak.mini{margin-top:16px;padding:20px 22px;border-radius:20px}.leak.mini h2{font-size:1.25rem}.leak.mini p{margin-bottom:6px}
+.leak .more{color:var(--gold);font-weight:800;text-decoration:underline;text-underline-offset:6px}
 </style>
 </head>
 <body>
@@ -222,13 +226,18 @@ a{text-decoration:none;color:inherit}
 </header>
 <section style="padding:34px 0 10px">
   <div class="wrap" style="max-width:720px">
-    <a class="leak" href="calc/">
-      <span class="lt">⏱ اختبار مجاني · دقيقة واحدة</span>
-      <h2>كم يتسرّب من راتبك <span class="g">كل سنة دون أن تشعر؟</span></h2>
-      <div class="num" id="leakNum">0<small>ريال سنوياً؟</small></div>
-      <p>القهوة، والتوصيل، والاشتراكات، والعروض… أجب عن ستة أسئلة، وانظر إلى الرقم الذي لا يظهر في أي كشف حساب.</p>
-      <span class="go">احسب رقمك الآن ←</span>
-      <div class="meta">بلا تسجيل · بعملة بلدك · إجاباتك تبقى على جهازك</div>
+    <a class="leak radar" href="radar/">
+      <span class="lt">رادار الراتب، حاسبة المغتربين المجانية</span>
+      <h2>كم يوماً <span class="g">يكفي راتبك؟</span></h2>
+      <div class="dd" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i></div>
+      <p>اكتب مصاريفك الشهرية في صفحتين، واعرف اليوم الذي ينتهي فيه راتبك، وكم ينقصك أو يبقى لك.</p>
+      <span class="go">احسب راتبي الآن</span>
+      <div class="meta">مجاني وبلا تسجيل، وأرقامك تبقى على جهازك</div>
+    </a>
+    <a class="leak mini" href="calc/">
+      <h2>حاسبة التسرّب</h2>
+      <p>أين تضيع المبالغ الصغيرة؟ 6 أسئلة عن القهوة والتوصيل والاشتراكات.</p>
+      <span class="more">اعرف كم يتسرّب مني</span>
     </a>
   </div>
 </section>
@@ -317,7 +326,7 @@ a{text-decoration:none;color:inherit}
 </section>
 
 <footer>
-  <p style="margin-bottom:8px"><a href="calc/" style="color:var(--gold);font-weight:800">حاسبة التسرّب</a> · <a href="partners/" style="color:var(--gold);font-weight:800">اربح معنا 50%</a> · <a href="privacy/" style="color:var(--gold);font-weight:800">الخصوصية</a></p>
+  <p style="margin-bottom:8px"><a href="calc/" style="color:var(--gold);font-weight:800">حاسبة التسرّب</a> · <a href="radar/" style="color:var(--gold);font-weight:800">رادار الراتب</a> · <a href="partners/" style="color:var(--gold);font-weight:800">اربح معنا 50%</a> · <a href="privacy/" style="color:var(--gold);font-weight:800">الخصوصية</a></p>
   <p>محمد علي رضوان · جميع الحقوق محفوظة 2026</p>
   <p style="margin-top:6px">info@mindtraps.online</p>
   <p id="fxnote" hidden style="margin-top:10px;font-size:.78rem">الأسعار بعملة بلدك تقريبية، والسعر النهائي يظهر لك عند الدفع.</p>

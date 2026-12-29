@@ -9,6 +9,8 @@
     if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
     t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
   }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  /* في الرادار لا يُقرأ من الصفحة شيء تلقائياً: لا نصوص الأزرار ولا أسماء الخانات */
+  if (/^\/radar\//.test(location.pathname)) fbq('set', 'autoConfig', false, ID);
   fbq('init', ID);
   fbq('track', 'PageView');
 
@@ -22,6 +24,8 @@
     plan_0o8S1shtTj58W: ['قوانين الاستجابة', 7], plan_9YX1vvuvZfA19: ['المجموعة الكاملة', 25],
     plan_Hd3B9xXvNoBkl: ['ترقية المجموعة بعد عقلك يكره الغنى', 16]
   };
+  /* رادار الراتب: رمز دفعه في radar/config.js */
+  var RC = window.RADAR_CFG; if (RC && RC.plan) PLANS[RC.plan] = ['خطة رادار الراتب', RC.price];
   var page = (location.pathname.split('/').filter(Boolean)[0] || 'home');
   if (BOOKS[page] && !document.querySelector('meta[name="robots"][content*="noindex"]')) fbq('track', 'ViewContent', { content_name: BOOKS[page][0], content_type: 'product', value: BOOKS[page][1], currency: 'USD' });
 

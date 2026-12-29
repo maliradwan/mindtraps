@@ -43,6 +43,8 @@
       : '<bdi dir="ltr">' + num(v) + '</bdi> ' + SYM[cur];
   }
   function paint(rate, fromApi) {
+    /* لصفحات تُظهر السعر بعد التحميل، كتقرير الرادار */
+    window.mtFx = function () { paint(rate, fromApi); };
     var els = document.querySelectorAll('.loc[data-usd]');
     for (var i = 0; i < els.length; i++) {
       var e = els[i], v = calc(e.getAttribute('data-usd'), rate);
