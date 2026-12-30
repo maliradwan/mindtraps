@@ -23,7 +23,7 @@
     plan_9gefyDljAxVpw: ['تسعون يوماً بلا شاشة', 8], plan_cdCmxdbfKqxKV: ['فن قراءة الناس', 7],
     plan_0o8S1shtTj58W: ['قوانين الاستجابة', 7], plan_9YX1vvuvZfA19: ['المجموعة الكاملة', 25],
     plan_Hd3B9xXvNoBkl: ['ترقية المجموعة بعد عقلك يكره الغنى', 16],
-    plan_3fRQVviDn8Rng: ['خطة رادار الراتب', 10]
+    plan_3fRQVviDn8Rng: ['خطة رادار الراتب', 15]
   };
   /* رادار الراتب: رمز دفعه في radar/config.js */
   var RC = window.RADAR_CFG; if (RC && RC.plan) PLANS[RC.plan] = ['خطة رادار الراتب', RC.price];
