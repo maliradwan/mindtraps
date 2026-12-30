@@ -43,9 +43,13 @@ function step1(r){
   return nd>r.days?`خفّض مصروف البيت والترفيه ${M(wk)} في الأسبوع، فيكفي راتبك ${dayN(Math.min(30,nd))} بدل ${dayN(r.days)}.`:`خفّض مصروف البيت والترفيه ${M(wk)} في الأسبوع، فينقص عجزك ${M(wk*30/7)} كل شهر.`;
 }
 const mine=()=>paid()?`<div class="card" style="border:2px solid var(--gold)"><h2>خطتك مفتوحة على هذا الجهاز</h2><p>تُحسب من جديد على الأرقام التي كتبتها الآن.</p><a class="btn" style="margin-top:14px" href="plan/">افتح خطتي</a></div>`:'';
-const SMP=`<details class="smp"><summary>شاهد مثالاً من الخطة</summary><p>أرقام للتوضيح: راتب 9,000 كان يكفي 23 يوماً، وينقصه 800 كل شهر. في الخطة يكفي 30 يوماً.</p><table><tr><th>البند</th><th>الآن</th><th>الخطة</th><th>التوفير</th></tr><tr><td>مصروف البيت</td><td>3,000</td><td>2,750</td><td class="g">250</td></tr><tr><td>تحويل الأهل</td><td>1,500</td><td>1,290</td><td class="g">210</td></tr><tr><td>الترفيه</td><td>700</td><td>510</td><td class="g">190</td></tr><tr><td>الطوارئ</td><td>300</td><td>200</td><td class="g">100</td></tr><tr><td>الفواتير</td><td>500</td><td>450</td><td class="g">50</td></tr><tr><td>المجموع</td><td></td><td></td><td class="g">800</td></tr></table><p>ثم مصروف كل أسبوع: البيت 642، والترفيه 119. وبعدها ترتيب يوم وصول الراتب، وملف PDF تحفظه.</p></details>`;
 /* سعر الصرف التقريبي للدولار، لمقارنة ثمن الخطة بعجز الزائر فقط */
 const FX={SA:3.75,AE:3.67,KW:.31,QA:3.64,BH:.376,OM:.385,JO:.709,IQ:1400,LY:6.5,EG:54,LB:1,MA:10,DZ:135,TN:3.1};
+/* إلى أي يوم توصله الخطة بحدودها المريحة. الطريق نفسه داخل الخطة */
+const reach=r=>{const x=r.sal/1000,p=Math.pow(10,Math.floor(Math.log10(x))),q=x/p,st=Math.max(.5,(q<1.5?1:q<3.5?2:q<7.5?5:10)*p),W={home:.12,fun:.4,bills:.15,remit:.2,emg:.5};let d=0,f=0;
+  r.items.forEach(i=>{const c=W[i.k]?Math.floor(i.a*W[i.k]/st+1e-6)*st:0;i.day?d+=c:f+=c});const gap=RD.r2(Math.max(0,-r.left-d-f)),m=r.sal-r.fixed+f;
+  return {gap,days:gap<=.005?30:m<=0?0:Math.min(29,Math.floor(m/((r.daily-d)/30)+1e-9))}};
+const road=(r,g)=>`<div class="road" role="img" aria-label="${r.days} من 30 الآن، و${g.days} مع الخطة">${Array.from({length:30},(_,k)=>`<i class="${k<r.days?'g':k<g.days?'y':''}"${k>=r.days&&k<g.days?` style="animation-delay:${(k-r.days)*90}ms"`:''}></i>`).join('')}</div><p>الأيام الذهبية تعيدها لك الخطة، على أرقامك أنت.${g.gap?` ويبقى ${M(g.gap)} كل شهر، وتريك كيف تسدّه.`:' الراتب نفسه، بلا سلفة.'}</p>`;
 const worth=sh=>{const n=Math.ceil(CFG.price*(FX[S.c]||1e9)*1.2/(sh/30));return n>10?'':`<p style="color:var(--gold);font-weight:800">ثمنها مرة واحدة أقل من عجز ${n===1?'يوم واحد':n===2?'يومين':n+' أيام'} عندك.</p>`};
 const share=d=>{if(paid())return '';let a='';try{const o=JSON.parse(localStorage.getItem('mt_aff')||'null');if(o&&o.a&&Date.now()-o.t<30*864e5)a='?a='+encodeURIComponent(o.a)}catch(e){}
   const u='https://mindtraps.online/radar/'+a,w=t=>'https://wa.me/?text='+encodeURIComponent(t+'\n'+u);
@@ -53,24 +57,26 @@ const share=d=>{if(paid())return '';let a='';try{const o=JSON.parse(localStorage
 const buy=(t,h)=>{
   if(paid())return '';
   const go=CFG.plan?`<a class="btn" style="margin-top:14px" data-buy href="https://whop.com/checkout/${CFG.plan}">افتح الخطة بـ${CFG.price} ${CFG.price>10?'دولاراً':'دولارات'}</a>`:`<a class="btn" style="margin-top:14px" href="mailto:${CFG.email}?subject=${encodeURIComponent('أريد خطة رادار الراتب')}">اطلب الخطة بالبريد</a>`;
-  return `<div class="card" style="border:2px solid var(--gold)"><h2>${h}</h2>${t}${SMP}${go}<p class="sm ctr" style="font-size:13.5px"><span class="loc" data-usd="${CFG.price}"></span> دفعة واحدة بلا اشتراك، بالبطاقة أو أبل باي أو جوجل باي. تفتح خطتك فور الدفع، وتحفظها PDF.</p></div>`};
+  return `<div class="card" style="border:2px solid var(--gold)"><h2>${h}</h2>${t}${go}<p class="sm ctr" style="font-size:13.5px"><span class="loc" data-usd="${CFG.price}"></span> دفعة واحدة بلا اشتراك، بالبطاقة أو أبل باي أو جوجل باي. تفتح خطتك فور الدفع، وتحفظها PDF.</p></div>`};
 function page3(){
   const r=calc(),end='<button type="button" class="back" data-go="2" style="margin-top:14px">عدّل أرقامي</button><button type="button" class="back" id="new">ابدأ من جديد</button>',soon='<div class="card"><h2>رادار المواسم</h2><p>السفر والسيارة ورمضان والعيد لها حساب منفصل، لمن يريد تجهيز سنته. قريباً.</p></div>';
   if(r.left>=0){const z=r.left<(L().d?.5:1);
     return `<h1 id="h" tabindex="-1" class="ctr">راتبك يكفي الشهر كله</h1><p class="lead ctr">${z?'لكن لا يبقى منه شيء قبل الراتب التالي.':`ويجب أن يبقى معك ${M(r.left)} قبل الراتب التالي.`}</p>${mine()}${dial(30,z?'<strong style="font-size:44px">0</strong><span>لا يبقى شيء</span>':`<strong style="font-size:${fmt(r.left).length>5?30:42}px"><bdi dir="ltr">${fmt(r.left)}</bdi></strong><span>${L().c} تبقى لك</span>`)}
     ${z?`<div class="card" style="border-color:#ffb84d"><h2>أي مصروف مفاجئ يعني عجزاً</h2><p>راتبك ومصاريفك متساويان تماماً، فلا مكان لعطل سيارة أو علاج.</p></div>`:`<div class="card" style="border-color:#ffb84d"><h2>لا تجد هذا المبلغ آخر الشهر؟</h2><p>إذن هو يذهب في مشتريات لم تكتبها هنا. في السنة يصبح ${M(r.left*12)}${r.left*12>=r.sal?'، أي أكثر من راتب شهر':''}.</p><a class="mid2" href="../calc/">اعرف أين يذهب: حاسبة التسرّب</a></div>`}
     ${bars(r)}${buy('<p>كم يذهب للطوارئ وكم لهدفك، ومصروف كل أسبوع، ومعها كتاب «عقلك يكره الغنى» هدية.</p>',z?'خطة تصنع لك هامش أمان':`خطة تحفظ لك هذا المبلغ`)}${share(30)}${soon}${end}`}
-  const sh=-r.left,d=r.days,yr=sh*12/r.sal;
+  const sh=-r.left,d=r.days,yr=sh*12/r.sal,g=reach(r),up=g.days>d&&g.days>1;
   return `<h1 id="h" tabindex="-1" class="ctr">${r.sal<=r.fixed?'التزاماتك تأخذ راتبك كله':d<1?'راتبك يكفي أقل من يوم':`راتبك يكفي ${dayN(d)}`}</h1><p class="lead ctr">${r.sal<=r.fixed?'قبل أن تشتري طعاماً ليوم واحد.':`ومن اليوم ${d+1} حتى الراتب التالي تصرف من خارج راتبك.`}</p>${mine()}${dial(d,`<strong style="font-size:54px">${d}</strong><span>${d>2&&d<11?'أيام':'يوماً'} من 30</span>`)}
   <div class="two"><div>ينقصك كل شهر<strong>${M(sh)}</strong></div><div>في السنة<strong>${M(sh*12)}</strong></div></div>${yr>=.9?`<p class="lead ctr" style="margin-top:10px">عجز السنة يساوي نحو ${yr<1.25?'راتب شهر كامل':yr<2.5&&yr>=1.75?'راتب شهرين':(Math.round(yr*10)/10)+' من رواتبك'}.</p>`:''}
   ${bars(r)}<div class="card" style="border-color:var(--ok)"><h2>خطوتك الأولى، مجاناً</h2><p>${step1(r)}</p></div>
-  ${buy(`<div style="margin-top:8px">${['كم تخفض من كل بند','مصروف كل أسبوع','كيف تسد ما يبقى'].map(t=>`<div class="lock"><span>${t}</span><i role="img" aria-label="مخفي"></i></div>`).join('')}</div><p>ومعها كتاب «عقلك يكره الغنى» هدية.</p>${worth(sh)}`,'خطة الحل على أرقامك')}
+  <div data-demo></div>
+  ${buy(`${up?road(r,g):''}<div style="margin-top:8px">${['كم تخفض من كل بند','مصروف كل أسبوع','كيف تسد ما يبقى'].map(t=>`<div class="lock"><span>${t}</span><i role="img" aria-label="مخفي"></i></div>`).join('')}</div><p>ومعها كتاب «عقلك يكره الغنى» هدية.</p>${worth(sh)}`,!up?'خطة الحل على أرقامك':d>1?`خطتك تنقلك من ${d} إلى ${dayN(g.days)}`:`خطتك توصلك إلى ${dayN(g.days)}`)}
   ${share(d)}
   <div class="card"><h2>سألت الذكاء الاصطناعي؟ اختبر جوابه مجاناً</h2><p>انسخ السؤال الجاهز إليه، ثم اكتب هنا كم نصحك أن تخفض من مصروف البيت والترفيه كل شهر.</p><button type="button" class="ghost" id="cp">انسخ السؤال الجاهز</button><form class="ask" id="ai"><div class="in"><input id="aiv" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="التخفيض الشهري المقترح"><span>${L().c}</span></div><button class="btn">اختبره</button></form><div id="air" aria-live="polite"></div></div>${soon}${end}`;
 }
 function draw(top){
   $('where').textContent=S.p===3?'نتيجتك':`الصفحة ${S.p} من 2`;$('view').innerHTML=[page1,page2,page3][S.p-1]();strip();save();
   if(S.p===3&&window.mtFx)window.mtFx();
+  if(window.mtDemo)window.mtDemo();
   if(top){scrollTo(0,0);$('h').focus({preventScroll:true})}
 }
 const keep=id=>{const y=scrollY;draw();scrollTo(0,y);const e=id&&document.querySelector(id);e&&e.focus({preventScroll:true})};
