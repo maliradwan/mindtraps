@@ -54,7 +54,7 @@ const page1=()=>`<h1 id="h" tabindex="-1">بيتك وراتبك</h1><p class="sm
 /* ما خمّنه الزائر أمام ما ظهر له */
 const by=n=>n===1?'بيوم واحد':n===2?'بيومين':`بـ${dayN(n)}`;
 const told=d=>{const g=guess();if(!g)return '';const w=g===30?'الشهر كله':dayN(g);
-  return `<p class="gl"><i></i>خمّنت ${w}${g===d?'، وأصبت تماماً.':d>=30?'، وراتبك يكفي أكثر.':d<1?'، والحقيقة أقل من يوم.':g>d?`. الحقيقة أقل ${by(g-d)}.`:`. الحقيقة أكثر ${by(d-g)}.`}</p>`};
+  return `<p class="gl"><i></i>خمّنت ${w}${g===d?'، وأصبت تماماً.':d>=30?'، وراتبك يكفي الشهر كله.':d<1?'، والحقيقة أقل من يوم.':g>d?`. الحقيقة أقل ${by(g-d)}.`:`. الحقيقة أكثر ${by(d-g)}.`}</p>`};
 function page2(){
   const l=L(),fam=l.fee!=null?`<div class="row"><div class="t"><b>${l.t}</b><span class="sm">${M(feeOf())} شهرياً عن كل فرد${l.s?`. ${l.s}`:''}</span><span class="cut" id="dn">${depNote()}</span><button type="button" class="lnk s" id="ef">${edit?'إغلاق التعديل':'عدّل الرسم'}</button></div><div class="stp"><button type="button" data-d="1" aria-label="زد فرداً">+</button><output id="dep">${S.dep}</output><button type="button" data-d="-1" aria-label="أنقص فرداً"${S.dep?'':' disabled'}>−</button></div></div>${edit?`<div class="row"><div class="t"><label for="fee">الرسم الشهري للفرد</label><span class="sm">اكتب 0 إن كان عملك يدفعه</span></div><div class="in"><input id="fee" inputmode="decimal" value="${fmt(feeOf())}"><span>${l.c}</span></div></div>`:''}`:row('res','رسوم الإقامة','اتركها فارغة إن لم توجد',1);
   return `<h1 id="h" tabindex="-1">أسرتك وحياتك</h1><p class="sm">اترك ما لا يخصك فارغاً.</p>${fam}${row('school','المدرسة','',1)}${row('remit','التحويل إلى الأهل')}${row('loan','الأقساط','قرض أو سيارة أو جمعية')}${row('fun','الترفيه','مطاعم وخروجات وهدايا')}${row('emg','الطوارئ','مبلغ تضعه جانباً كل شهر')}
@@ -66,7 +66,7 @@ function dial(good,mid){
   const g=guess(),ga=((g||1)-.5)/30*2*Math.PI;if(g)s+=`<circle cx="${(150+143*Math.sin(ga)).toFixed(1)}" cy="${(150-143*Math.cos(ga)).toFixed(1)}" r="6" fill="#ffd36e"/>`;
   return `<div class="dial"><svg viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="ثلاثون يوماً، يكفي الراتب ${good} منها${g?`، وتخمينك ${g}`:''}">${s}</svg><div>${mid}</div></div>`;
 }
-function bars(r){const I=r.items.slice().sort((a,b)=>b.a-a.a),mx=I[0].a;return `<div class="card"><h2>أين يذهب راتبك؟</h2>${(all?I:I.slice(0,5)).map(i=>`<div class="bar"><div><span>${esc(i.n)}</span><span><bdi dir="ltr">${fmt(i.a)}</bdi></span></div><i><u style="width:${i.a/mx*100}%;background:${i.c}"></u></i></div>`).join('')}${I.length>5&&!all?`<button type="button" class="lnk" id="more">اعرض كل البنود</button>`:''}</div>`}
+function bars(r){const I=r.items.slice().sort((a,b)=>b.a-a.a),mx=I[0].a;return `<div class="card"><h2>أين يذهب راتبك؟</h2>${(all||I.length<7?I:I.slice(0,5)).map(i=>`<div class="bar"><div><span>${esc(i.n)}</span><span><bdi dir="ltr">${fmt(i.a)}</bdi></span></div><i><u style="width:${i.a/mx*100}%;background:${i.c}"></u></i></div>`).join('')}${I.length>6&&!all?`<button type="button" class="lnk" id="more">اعرض كل البنود</button>`:''}</div>`}
 const food=r=>r.items.some(i=>i.k==='fun')?'مصروف البيت والترفيه':'مصروف البيت';
 function step1(r){
   const lack=-r.left,st=Math.max(L().d?1:10,stepOf(r.sal)),full=Math.ceil(lack*7/30/st-1e-9)*st;
@@ -82,11 +82,13 @@ const FX={SA:3.75,AE:3.67,KW:.31,QA:3.64,BH:.376,OM:.385,JO:.709,IQ:1400,LY:6.5,
 const W={home:.12,fun:.4,bills:.15,remit:.2,emg:.5};
 const stepOf=s=>RD.stepOf(s,L().d);
 const roomOf=(r,i)=>W[i.k]?Math.floor(i.a*W[i.k]/stepOf(r.sal)+1e-6)*stepOf(r.sal):0;
-const reach=(r,off)=>{const st=stepOf(r.sal),band=Math.max(st,r.sal*.05),margin=r.left<band&&r.left>-band,lack=Math.max(0,-r.left),I=r.items.map(i=>({k:i.k,day:i.day,c:off&&off[i.k]?0:roomOf(r,i)})),sum=f=>I.filter(f).reduce((t,i)=>t+i.c,0);
+const reach=(r,off)=>{const st=stepOf(r.sal),band=Math.max(st,r.sal*.05),margin=r.left<band/2&&r.left>-band,lack=Math.max(0,-r.left),I=r.items.map(i=>({k:i.k,day:i.day,c:off&&off[i.k]?0:roomOf(r,i)})),sum=f=>I.filter(f).reduce((t,i)=>t+i.c,0);
   if(margin&&sum(i=>i.k!=='emg')>=lack-1e-6)I.forEach(i=>{if(i.k==='emg')i.c=0});
   const all=sum(()=>1),need=margin?Math.max(st,Math.ceil(band/st-1e-6)*st-r.left):lack,cut=Math.min(all,Math.ceil(need/st-1e-6)*st),gap=RD.r2(Math.max(0,lack-all)),m=r.sal-r.fixed+sum(i=>!i.day);
   return {gap,margin,after:RD.r2(r.left+cut),days:gap<=.005?30:m<=0?0:Math.min(29,Math.floor(m/((r.daily-sum(i=>i.day))/30)+1e-9))}};
-const worth=(sh,g)=>{const c=CFG.price*(FX[S.c]||1e9)*1.2,p=x=>`<p style="color:var(--gold);font-weight:800">${x}</p>`;if(g.margin)return g.after>c?p('ثمنها مرة واحدة أقل مما تتركه لك في شهر واحد.'):'';const n=Math.ceil(c/(sh/30));return n>10?'':p(`ثمنها مرة واحدة أقل من عجز ${n===1?'يوم واحد':n===2?'يومين':n+' أيام'} عندك.`)};
+const worth=(sh,g,keep)=>{const c=CFG.price*(FX[S.c]||1e9)*1.2,p=x=>`<p style="color:var(--gold);font-weight:800">${x}</p>`,n=Math.ceil(c/((keep||sh)/30)),w=n===1?'يوم واحد':n===2?'يومين':n+' أيام';
+  if(g.margin)return g.after-(sh?-sh:calc().left)>c?p('ثمنها مرة واحدة أقل مما توفّره لك في شهر واحد.'):'';
+  return n>10?'':p(keep?`إن كنت لا تجد هذا المبلغ آخر الشهر، فثمن الخطة أقل مما يضيع منك في ${w}.`:`ثمنها مرة واحدة أقل من عجز ${w} عندك.`)};
 /* الخطة تعمل على أرقام الزائر نفسه: يرى أين يصل ويختار ما لا يلمسه، وتبقى المبالغ مقفلة */
 let off={},cur=0,job=0;
 const names=a=>a.length<2?a.join(''):a.slice(0,-1).join(' و')+' و'+a[a.length-1];
@@ -128,7 +130,7 @@ function page3(){
   if(r.left>=0){const z=r.left<(L().d?.5:1);
     return `<h1 id="h" tabindex="-1" class="ctr">راتبك يكفي الشهر كله</h1><p class="lead ctr">${z?'لكن لا يبقى منه شيء قبل الراتب التالي.':`ويجب أن يبقى معك ${M(r.left)} قبل الراتب التالي.`}</p>${told(30)}${mine()}${dial(30,z?'<strong style="font-size:44px">0</strong><span>لا يبقى شيء</span>':`<strong style="font-size:${fmt(r.left).length>5?30:42}px"><bdi dir="ltr">${fmt(r.left)}</bdi></strong><span>${L().c} تبقى لك</span>`)}
     ${z?`<div class="card" style="border-color:#ffb84d"><h2>أي مصروف مفاجئ يعني عجزاً</h2><p>راتبك ومصاريفك متساويان تماماً، فلا مكان لعطل سيارة أو علاج.</p></div>`:`<div class="card" style="border-color:#ffb84d"><h2>لا تجد هذا المبلغ آخر الشهر؟</h2><p>إذن هو يذهب في مشتريات لم تكتبها هنا. في السنة يصبح ${M(r.left*12)}${r.left*12>=r.sal?'، أي أكثر من راتب شهر':''}.</p><a class="mid2" href="../calc/">اعرف أين يذهب: حاسبة التسرّب</a></div>`}
-    ${bars(r)}${(g=>g.margin?buy(`<p>${z?'لا يبقى لك شيء الآن':`يبقى لك ${M(r.left)} فقط`}. الخطة توزّع تخفيضات صغيرة على بنودك، بلا أن تلمس ما تغلقه أنت.</p><p>ومعها مصروف كل أسبوع، وملف PDF.</p>${worth(0,g)}`,g.after>r.left?`خطة تترك لك ${M(g.after)} كل شهر لأي مفاجأة`:'خطة تصنع لك هامش أمان'):buy('<p>كم يذهب للطوارئ وكم لهدفك، ومصروف كل أسبوع، وملف PDF.</p>','خطة تحفظ لك هذا المبلغ'))(reach(r))}${share(30)}${soon}${end}`}
+    ${bars(r)}${(g=>g.margin?buy(`<p>${z?'لا يبقى لك شيء الآن':`يبقى لك ${M(r.left)} فقط`}. الخطة توزّع تخفيضات صغيرة على بنودك، بلا أن تلمس ما تغلقه أنت.</p><p>ومعها مصروف كل أسبوع، وملف PDF.</p>${worth(0,g)}`,g.after<=r.left?'خطة تصنع لك هامش أمان':z?`خطة تترك لك ${M(g.after)} كل شهر لأي مفاجأة`:`خطة ترفع ما يبقى لك من ${fmt(r.left)} إلى ${M(g.after)}`):buy(`<p>المال الذي بلا وجهة يضيع. الخطة تحدد لك: كم يذهب للطوارئ، وكم لهدفك، وكم يبقى حراً، ومصروف كل أسبوع، وملف PDF.</p>${worth(0,g,r.left)}`,`خطة تحفظ لك الـ${M(r.left)} قبل أن تضيع`))(reach(r))}${share(30)}${soon}${end}`}
   const sh=-r.left,d=r.days,yr=sh*12/r.sal,g=reach(r),up=g.days>d&&g.days>1;
   return `<h1 id="h" tabindex="-1" class="ctr">${r.sal<=r.fixed?'التزاماتك تأخذ راتبك كله':d<1?'راتبك يكفي أقل من يوم':`راتبك يكفي ${dayN(d)}`}</h1><p class="lead ctr">${r.sal<=r.fixed?'قبل أن تشتري طعاماً ليوم واحد.':`ومن اليوم ${d+1} حتى الراتب التالي تصرف من خارج راتبك.`}</p>${told(d)}${mine()}${dial(d,`<strong style="font-size:54px">${d}</strong><span>${d>2?(d<11?'أيام':'يوماً')+' ':''}من 30</span>`)}
   <div class="two"><div>ينقصك كل شهر<strong>${M(sh)}</strong></div><div>في السنة<strong>${M(sh*12)}</strong></div></div>${yr>=.9?`<p class="lead ctr" style="margin-top:10px">عجز السنة يساوي نحو ${yr<1.25?'راتب شهر كامل':yr<2.5&&yr>=1.75?'راتب شهرين':(Math.round(yr*10)/10)+' من رواتبك'}.</p>`:''}

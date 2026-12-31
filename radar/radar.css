@@ -69,6 +69,7 @@ option{background:#241650;color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a.btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;line-height:1.5}
 .loc{color:var(--mut);font-size:14px}
+.btn+.sm .loc:not(:empty)::after{content:'.'}
 .mid2{display:block;color:var(--gold);font-weight:800;margin-top:10px;text-underline-offset:5px}
 .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:13.5px;line-height:1.9}
 .foot a{color:var(--soft);margin:0 7px;display:inline-block;padding:6px 0}
