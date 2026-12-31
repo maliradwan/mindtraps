@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#080411">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --bg:#080411; --panel:#1e1238; --panel2:#271848; --line:#4a2f72;
@@ -232,7 +232,7 @@ button{font-family:inherit}
     <div class="sec">من أين <span class="g">يتسرّب؟</span></div>
     <div class="brk" id="brk"></div>
 
-    <div class="sec">الأفخاخ الثلاثة التي <span class="g">تسحب مالك</span></div>
+    <div class="sec" id="trH">الأفخاخ الثلاثة التي <span class="g">تسحب مالك</span></div>
     <div id="traps"></div>
 
     <div class="grow">
@@ -245,7 +245,7 @@ button{font-family:inherit}
       <div class="ob">
         <img src="../img/money.jpg" alt="عقلك يكره الغِنى" width="92" height="138">
         <div>
-          <h3>هذه ثلاثة أفخاخ فقط. <span class="g">في الكتاب 33 فخاً</span>، ولكل فخ مضادّ تنفّذه اليوم.</h3>
+          <h3><span id="trN">هذه ثلاثة أفخاخ فقط.</span> <span class="g">في الكتاب 33 فخاً</span>، ولكل فخ مضادّ تنفّذه اليوم.</h3>
           <div class="pr"><bdi class="usd">$9</bdi> <s><bdi class="usd">$11.25</bdi></s><span class="loc" id="offerLoc"></span></div>
         </div>
       </div>
@@ -257,7 +257,7 @@ button{font-family:inherit}
 
     <div class="share">
       <button id="shareImg">📸 شارك نتيجتي</button>
-      <a class="wa" id="shareWa" target="_blank" rel="noopener">واتساب</a>
+      <a class="wa" id="shareWa" href="https://wa.me/" target="_blank" rel="noopener">واتساب</a>
     </div>
     <a class="alt" href="../radar/" style="text-align:center;margin-top:22px">هل يكفي راتبك الشهر كله؟ احسبه مجاناً</a>
     <button class="again" id="again">أعد الحساب</button>
@@ -325,7 +325,10 @@ button{font-family:inherit}
   ];
   var ans=new Array(Q.length).fill(null), i=0;
   function yearly(k){ var a=ans[k]; if(a===null) return 0; var o=Q[k].o[a][1]; return o*Q[k].unit*pf }
-  function total(){ var s=0; for(var k=0;k<Q.length;k++) s+=yearly(k); return s }
+  /* المجموع يُجمع من الأرقام كما تظهر في كل بند، فيساويها تماماً */
+  function total(){ var s=0; for(var k=0;k<Q.length;k++) s+=nice(yearly(k)*R()); return Math.round(s*10)/10 }
+  function full(v){ return v.toLocaleString('en-US') }
+  function price(usd){ var v=usd*R()*(shown==='USD'?1:1.02); return '<bdi class="usd">'+full(v>=20?Math.round(v):Math.round(v*10)/10)+'</bdi> '+SHORT[shown] }
 
   var $=function(id){return document.getElementById(id)};
   function show(id){ document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')}); $(id).classList.add('on'); window.scrollTo({top:0,behavior:'smooth'}) }
@@ -333,11 +336,11 @@ button{font-family:inherit}
 
   var shownMeter=0;
   function paintMeter(anim){
-    var target=total()*R(), from=shownMeter, el=$('meter');
-    if(!anim){ shownMeter=target; el.innerHTML='<bdi class="usd">'+fmt(target)+'</bdi> '+SHORT[shown]; return }
+    var target=total(), from=shownMeter, el=$('meter');
+    if(!anim){ shownMeter=target; el.innerHTML='<bdi class="usd">'+full(target)+'</bdi> '+SHORT[shown]; return }
     var t0=performance.now(), d=700;
     (function step(now){ var p=Math.min(1,(now-t0)/d), e=1-Math.pow(1-p,3), v=from+(target-from)*e;
-      el.innerHTML='<bdi class="usd">'+Math.round(v).toLocaleString('en-US')+'</bdi> '+SHORT[shown];
+      el.innerHTML='<bdi class="usd">'+full(p<1?Math.round(v):target)+'</bdi> '+SHORT[shown];
       if(p<1) requestAnimationFrame(step); else { shownMeter=target; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump') } })(t0);
   }
   function renderQ(quiet){
@@ -354,13 +357,27 @@ button{font-family:inherit}
     if(!quiet) $('q').animate([{opacity:0,transform:'translateX(-24px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
     $('q').querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){ pick(+b.dataset.k,b) } });
   }
+  /* ضغطتان سريعتان على خيار واحد لا تقفزان فوق سؤال */
+  var busy=false;
   function pick(k,b){
+    if(busy) return; busy=true;
     ans[i]=k; $('q').querySelectorAll('.opt').forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel');
     paintMeter(true); if(navigator.vibrate) try{navigator.vibrate(12)}catch(e){}
-    setTimeout(function(){ if(i<Q.length-1){ i++; renderQ() } else finish() },520);
+    setTimeout(function(){ busy=false; if(i<Q.length-1){ i++; renderQ() } else finish() },520);
   }
-  $('prev').onclick=function(){ if(i>0){ i--; renderQ() } };
-  $('start').onclick=function(){ show('s-quiz'); renderQ(); paintMeter(false); px('LeakCalcStart',{},true) };
+  $('prev').onclick=function(){ if(!busy&&i>0){ i--; renderQ() } };
+  /* زر الرجوع في الجوال يعيد إلى السؤال السابق، ولا يخرج من الحاسبة */
+  function mark(){ try{history.pushState({q:1},'')}catch(e){} }
+  addEventListener('popstate',function(){
+    var on=document.querySelector('.screen.on').id;
+    if(on==='s-think'){ mark(); return }
+    if(on==='s-quiz'&&!busy&&i===0){ show(home); return }
+    if(on===home) return;
+    if(on==='s-quiz'&&!busy) i--;
+    show('s-quiz'); renderQ(); paintMeter(false); mark();
+  });
+  var home=document.querySelector('.screen.on').id;
+  $('start').onclick=function(){ mark(); show('s-quiz'); renderQ(); paintMeter(false); px('LeakCalcStart',{},true) };
 
   function finish(){
     $('bar').style.width='100%'; show('s-think');
@@ -369,39 +386,42 @@ button{font-family:inherit}
     setTimeout(function(){ clearInterval(iv); result() },2200);
   }
   function countUp(el,to,d){ var t0=performance.now(); (function s(now){ var p=Math.min(1,(now-t0)/d), e=1-Math.pow(1-p,4);
-    el.textContent=Math.round(to*e).toLocaleString('en-US'); if(p<1) requestAnimationFrame(s); else el.textContent=fmt(to) })(t0) }
+    el.textContent=Math.round(to*e).toLocaleString('en-US'); if(p<1) requestAnimationFrame(s); else el.textContent=full(to) })(t0) }
   function result(){
-    var usd=total(), r=R(), loc=usd*r;
+    var r=R(), loc=total(), usd=loc/r;
     show('s-res');
     $('bigCur').textContent=SYM[shown];
     countUp($('big'),loc,1900);
     $('bigUsd').innerHTML= shown!=='USD' ? '≈ <bdi class="usd">$'+fmt(usd)+'</bdi>' : '';
-    $('perM').innerHTML=money(usd/12); $('perD').innerHTML=money(usd/365);
+    var per=function(v){ return '<bdi class="usd">'+full(v>=20?Math.round(v):Math.round(v*10)/10)+'</bdi> '+SHORT[shown] }; $('perM').innerHTML=per(loc/12); $('perD').innerHTML=per(loc/365);
     var rows=Q.map(function(x,k){return {k:k,v:yearly(k)}}).sort(function(a,b){return b.v-a.v});
     var mx=rows[0].v||1, h='';
     rows.forEach(function(rw){ var x=Q[rw.k]; h+='<div class="row"><span class="n">'+x.em+' '+x.n+'</span><span class="v">'+(rw.v?money(rw.v):'—')+'</span><span class="t"><i data-w="'+(rw.v/mx*100)+'"></i></span></div>' });
     $('brk').innerHTML=h;
     setTimeout(function(){ $('brk').querySelectorAll('i').forEach(function(e){ e.style.width=e.dataset.w+'%' }) },300);
-    var top=rows.filter(function(r){return r.v>0}).slice(0,3); if(top.length<3) top=rows.slice(0,3);
+    /* فخ البند الذي لا يصرف فيه الزائر شيئاً لا يُعرض عليه */
+    var top=rows.filter(function(r){return r.v>0}).slice(0,3); if(!top.length) top=rows.slice(0,1);
+    $('trH').innerHTML=['الفخ الذي <span class="g">يسحب مالك</span>','الفخان اللذان <span class="g">يسحبان مالك</span>','الأفخاخ الثلاثة التي <span class="g">تسحب مالك</span>'][top.length-1];
+    $('trN').textContent=['هذا فخ واحد فقط.','هذان فخان فقط.','هذه ثلاثة أفخاخ فقط.'][top.length-1];
     var th='';
     top.forEach(function(rw){ var tr=Q[rw.k].trap;
       th+='<div class="trap"><div class="no"><small>الفخ</small>'+tr[0]+'</div><div><b>'+tr[1]+'</b><p>'+tr[2]+'</p><div class="pg">في الكتاب: الفخ '+tr[0]+' · صفحة '+tr[3]+'</div></div></div>' });
     $('traps').innerHTML=th;
     setTimeout(function(){ $('traps').querySelectorAll('.trap').forEach(function(e,n){ setTimeout(function(){e.classList.add('in')},n*260) }) },900);
     $('grow').innerHTML=money(usd*13.816);
-    $('offerLoc').innerHTML= shown!=='USD' ? 'حوالي <bdi class="usd">'+fmt(9*r*1.02)+'</bdi> '+SHORT[shown]+' بعملتك' : '';
+    $('offerLoc').innerHTML= shown!=='USD' ? 'حوالي '+price(9)+' بعملتك' : '';
     var perD=loc/365, book=9*r*(shown==='USD'?1:1.02), lh='';
     if(usd>=30){
-      lh='<div>⏳ كل يوم تؤجّل فيه، يتسرّب منك نحو <b>'+money(usd/365)+'</b>.</div>';
-      if(book<=perD) lh+='<div>والكتاب كله بـ <b>'+money(9*(shown==='USD'?1:1.02))+'</b>: أرخص من يوم واحد من تسرّبك.</div>';
-      else { var nd=Math.ceil(book/perD); if(nd<=60) lh+='<div>والكتاب كله بـ <b>'+money(9*(shown==='USD'?1:1.02))+'</b>: يعادل ما يتسرّب منك في <b>'+days(nd)+'</b> فقط.</div>' }
+      lh='<div>⏳ كل يوم تؤجّل فيه، يتسرّب منك نحو <b>'+per(loc/365)+'</b>.</div>';
+      if(book<=perD) lh+='<div>والكتاب كله بـ <b>'+price(9)+'</b>: أرخص من يوم واحد من تسرّبك.</div>';
+      else { var nd=Math.ceil(book/perD); if(nd<=60) lh+='<div>والكتاب كله بـ <b>'+price(9)+'</b>: يعادل ما يتسرّب منك في <b>'+days(nd)+'</b> فقط.</div>' }
     }
     $('loss').innerHTML=lh;
-    try{localStorage.setItem('mt_leak',JSON.stringify({t:Date.now(),usd:Math.round(usd),cur:shown,rate:r,short:SHORT[shown]}))}catch(e){}
+    try{localStorage.setItem('mt_leak',JSON.stringify({t:Date.now(),usd:Math.round(usd*1e4)/1e4,cur:shown,rate:r,short:SHORT[shown]}))}catch(e){}
     $('note').textContent='الأرقام تقديرية مبنية على إجاباتك وعلى متوسط الأسعار في بلدك، والهدف أن ترى الحجم لا أن تحسب كل قرش.';
     var top1=Q[top[0].k].trap[1];
-    window._leak={loc:loc,usd:usd,trap:top1};
-    var txt='اكتشفت أن نحو '+fmt(loc)+' '+SYM[shown]+' تتسرّب مني كل سنة دون أن أشعر 😳\nأكبر فخ عندي: «'+top1+'»\nاحسب رقمك في دقيقة: https://mindtraps.online/calc/';
+    window._leak={loc:loc,usd:usd,trap:top1,sym:SYM[shown]};
+    var txt='اكتشفت أن نحو '+full(loc)+' '+SYM[shown]+' تتسرّب مني كل سنة دون أن أشعر 😳\nأكبر فخ عندي: «'+top1+'»\nاحسب رقمك في دقيقة: https://mindtraps.online/calc/';
     $('shareWa').href='https://wa.me/?text='+encodeURIComponent(txt);
     /* من لا يتسرّب منه شيء يُذكر لا يُعرض عليه فخ ولا شراء */
     var low=usd<30; document.querySelectorAll('#s-res .sec,#brk,#traps,#s-res .grow,#s-res .offer,#s-res .share').forEach(function(e){ e.style.display=low?'none':'' });
@@ -420,8 +440,8 @@ button{font-family:inherit}
     x.direction='rtl'; x.textAlign='center';
     x.fillStyle='#ffd36e'; x.font='900 64px Cairo, sans-serif'; x.fillText('فِخاخ العقل',540,170);
     x.fillStyle='#e9dcff'; x.font='700 44px Cairo, sans-serif'; x.fillText('يتسرّب منّي كل سنة نحو',540,400);
-    x.fillStyle='#ffffff'; x.font='900 170px Cairo, sans-serif'; x.direction='ltr'; x.fillText(fmt(_leak.loc),540,600); x.direction='rtl';
-    x.fillStyle='#ffd36e'; x.font='900 64px Cairo, sans-serif'; x.fillText(SYM[shown],540,690);
+    x.fillStyle='#ffffff'; x.font='900 170px Cairo, sans-serif'; x.direction='ltr'; x.fillText(full(_leak.loc),540,600); x.direction='rtl';
+    x.fillStyle='#ffd36e'; x.font='900 64px Cairo, sans-serif'; x.fillText(_leak.sym,540,690);
     x.fillStyle='#ffd0da'; x.font='700 42px Cairo, sans-serif'; x.fillText('أكبر فخ عندي:',540,860);
     x.fillStyle='#ffffff'; x.font='900 58px Cairo, sans-serif'; x.fillText('«'+_leak.trap+'»',540,940);
     x.fillStyle='#ffd36e'; x.fillRect(240,1090,600,110); x.fillStyle='#2a1800'; x.font='900 46px Cairo, sans-serif'; x.fillText('احسب رقمك في دقيقة',540,1160);

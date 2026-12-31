@@ -17,7 +17,7 @@ if(location.search)try{history.replaceState(null,'',location.pathname+location.h
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#080411;--gold:#ffd36e;--gold2:#e0a83a;--ink:#f7f1ff;--mut:#b9a9d2;--soft:#e2d8f2;--line:#33204f;--green:#3ddc97;--red:#ff4d6d;--panel:#150c26}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -207,7 +207,7 @@ h1{font-size:clamp(1.75rem,6vw,2.4rem);font-weight:900;line-height:1.35}
   try{
     var d=JSON.parse(localStorage.getItem('mt_leak')||'null');
     if(d&&d.usd>=30){
-      var v=d.usd*(d.rate||1); v=v>=1000?Math.round(v/10)*10:Math.round(v);
+      var v=d.usd*(d.rate||1); v=v>=20?Math.round(v):Math.round(v*10)/10;
       var w=document.getElementById('win');
       w.innerHTML='رقمك في الحاسبة كان نحو <b><bdi dir="ltr">'+v.toLocaleString('en-US')+'</bdi> '+(d.short||'$')+'</b> في السنة. من الليلة تبدأ في استعادته.';
       w.style.display='block';

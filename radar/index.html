@@ -16,20 +16,24 @@
 <link rel="apple-touch-icon" href="../img/favicon.png">
 <meta name="theme-color" content="#160c33">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="radar.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="radar.css?v=7">
 </head>
 <body>
 <main class="app">
   <div class="top"><b><a href="./">رادار الراتب</a></b><span id="where"></span></div>
   <div class="strip" id="strip"><div><div class="l"><span id="sl"></span><strong id="sv"></strong></div><div class="track" id="tr"></div></div></div>
   <div id="view"></div>
-  <div class="foot"><a href="../">فِخاخ العقل</a><a href="../calc/">حاسبة التسرّب</a><a href="../privacy/">الخصوصية</a><br>لأي سؤال: <a href="mailto:info@mindtraps.online" style="margin:0">info@mindtraps.online</a><br>أداة حساب وتخطيط، وليست استشارة مالية.</div>
+  <noscript><h1>الحاسبة تحتاج جافا سكربت</h1><p class="lead">فعّله من إعدادات متصفحك، أو افتح الصفحة في متصفح آخر.</p></noscript>
+  <div class="foot"><a href="../">فِخاخ العقل</a><a href="../calc/">حاسبة التسرّب</a><a href="../privacy/">الخصوصية</a><br>لأي سؤال: <a href="mailto:info@mindtraps.online" style="margin:0">info@mindtraps.online</a><br>أداة حساب وتخطيط، وليست استشارة مالية.<span id="fxcredit" hidden><br><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></span></div>
 </main>
 <script src="config.js?v=4"></script>
-<script src="core.js?v=2"></script>
-<script src="../assets/demo.js?v=1"></script>
-<script src="app.js?v=5"></script>
+<script src="core.js?v=5"></script>
+<script src="app.js?v=8"></script>
+<script>
+/* انقطع التحميل أو تعطل: لا تبقى الصفحة فارغة */
+if(!document.querySelector('#view h1')){var v=document.getElementById('view');v.innerHTML='<h1>لم يكتمل تحميل الحاسبة</h1><p class="lead">تحقق من الإنترنت، ثم أعد المحاولة.</p><button type="button" class="btn">أعد المحاولة</button>';v.querySelector('button').onclick=function(){location.reload()}}
+</script>
 <script src="../assets/aff.js?v=3" defer></script>
 <script src="../assets/fx.js?v=4" defer></script>
 <script src="../assets/px.js?v=5" defer></script>
