@@ -9,8 +9,8 @@
     if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
     t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
   }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-  /* في الرادار لا يُقرأ من الصفحة شيء تلقائياً: لا نصوص الأزرار ولا أسماء الخانات */
-  if (/^\/radar\//.test(location.pathname)) fbq('set', 'autoConfig', false, ID);
+  /* في الرادار وصفحات تكلفة المعيشة لا يُقرأ من الصفحة شيء تلقائياً: لا نصوص الأزرار ولا أسماء الخانات */
+  if (/^\/(radar|cost)\//.test(location.pathname)) fbq('set', 'autoConfig', false, ID);
   fbq('init', ID);
   fbq('track', 'PageView');
 

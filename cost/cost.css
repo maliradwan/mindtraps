@@ -1,0 +1,17 @@
+.cost{max-width:680px}.cost .top a{font-size:14px;font-weight:700}.cost .top b a{font-size:18px}
+.cost h1{font-size:clamp(25px,7vw,34px);line-height:1.35}.cost .lead{margin-top:6px;font-size:17px}.cost .lead b{color:#fff;white-space:nowrap}
+.cost article>h2{margin-top:34px;font-size:22px}.cost h3{margin-top:22px;font-size:18px;font-weight:900;color:var(--gold)}
+.cost article>p,.cost li{color:var(--soft);line-height:1.8}.cost article>p{margin-top:6px}.cost article a:not(.btn){color:var(--gold);text-underline-offset:4px}
+.cost ul,.cost ol{margin:8px 20px 0 0}.cost li{margin-top:6px}.cost li b{color:#fff}
+.tool{margin-top:16px}.tool .row{padding-top:0}
+.sg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-weight:800}
+.sg>div{display:flex;background:var(--deep);border-radius:12px;padding:4px}.sg label{cursor:pointer}.sg input{position:absolute;opacity:0;pointer-events:none}
+.sg b{display:flex;align-items:center;min-height:40px;padding:0 13px;border-radius:9px;color:var(--mut);font-size:14.5px;font-weight:800;white-space:nowrap}.sg input:checked+b{background:var(--gold);color:#2a1900}.sg input:focus-visible+b{outline:3px solid #fff;outline-offset:1px}
+.ans{margin-top:16px;padding:16px;border-radius:14px;background:var(--deep);border-right:6px solid var(--ok)}.ans.r{border-right-color:var(--bad)}.ans strong{display:block;font-size:20px;font-weight:900;line-height:1.5}.ans span{display:block;color:var(--soft);font-size:15px;font-weight:700;line-height:1.7;margin-top:4px}.ans em{font-style:normal;color:var(--gold);white-space:nowrap}
+.tool .btn{margin-top:14px}
+.tw{overflow-x:auto;margin-top:12px;border-radius:16px;background:var(--panel)}.cost table{width:100%;border-collapse:collapse;font-size:14.5px;font-weight:700;text-align:center}
+.cost thead th{padding:11px 7px;color:var(--mut);font-size:13px;line-height:1.45;font-weight:700}.cost tbody th{padding:12px 9px;font-weight:900;white-space:nowrap;text-align:right}.cost tbody td{padding:12px 6px}.cost tbody tr{border-top:1px solid var(--line)}
+.cost td.g{color:var(--ok)}.cost td.r{color:var(--bad2)}.c2 tbody th{white-space:normal;line-height:1.5}
+.cost .ct{list-style:none;margin:10px 0 0}.ct li{display:grid;grid-template-columns:112px 1fr 58px;align-items:center;gap:10px;font-weight:800}.ct i{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.ct u{display:block;height:12px;border-radius:6px;background:var(--gold)}.ct b{text-align:left}
+.end{margin-top:34px;border-color:var(--gold)}.nx{display:block;text-decoration:none;color:#fff}.nx p b{color:#fff}.nx span{display:inline-block;margin-top:8px;color:var(--gold);font-weight:800}
+@media(max-width:430px){.sg{flex-direction:column;align-items:stretch;gap:8px}.sg label{flex:1}.sg b{justify-content:center;padding:0 6px}.cost table{font-size:13px}.cost thead th{font-size:11.5px;padding:10px 4px}.cost tbody td,.cost tbody th{padding:11px 4px}.cost tbody th{padding-right:10px}}

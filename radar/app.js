@@ -47,7 +47,9 @@ function ring(){const e=$('ring');if(!e)return;const g=guess(),x=$('gr');e.class
 /* الوعد يُثبت نفسه: من يفصل الإنترنت يرى البطاقة تتغير والحاسبة ما زالت تعمل */
 const safe=()=>{const o=navigator.onLine===false;return `<div class="safe${o?' off':''}" id="safe" role="status"><svg viewBox="0 0 64 84" aria-hidden="true"><rect x="5" y="3" width="54" height="78" rx="12" fill="#06281d"/><rect x="25" y="9" width="14" height="4" rx="2" fill="#4fe0b0" opacity=".55"/><g class="sh"><path d="M23 42v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#ffd36e" stroke-width="5" stroke-linecap="round"/></g><rect x="17" y="41" width="30" height="23" rx="6" fill="#ffd36e"/><circle cx="32" cy="51" r="3.4" fill="#06281d"/><path d="M32 52v5.5" stroke="#06281d" stroke-width="3.2" stroke-linecap="round"/></svg><div><h2>${o?'بلا إنترنت، وما زالت تعمل':'أرقامك لا تخرج من جهازك'}</h2><p>${o?'اكتب براحتك، فلا طريق لأرقامك إلى أحد.':'لا نراها نحن ولا غيرنا، ولا نسألك عن اسمك أو جوالك.'}</p></div>${o?'':'<p class="try"><b>جرّب بنفسك:</b> افصل الإنترنت، والحاسبة تعمل.</p>'}</div>`};
 ['online','offline'].forEach(n=>addEventListener(n,()=>{const e=$('safe');if(e)e.outerHTML=safe()}));
-const page1=()=>`<h1 id="h" tabindex="-1">بيتك وراتبك</h1><p class="sm">أربعة أرقام في هذه الصفحة، والتقريب يكفي.</p>${safe()}
+/* من جاء من صفحة تكلفة المعيشة يجد أرقام مثاله، وأول تعديل يجعلها أرقامه */
+const from=()=>{try{return localStorage.getItem('mt_from')==='cost'}catch(e){return false}};
+const page1=()=>`<h1 id="h" tabindex="-1">بيتك وراتبك</h1><p class="sm">${from()?'نقلنا أرقام المثال إلى هنا. عدّلها على بيتك.':'أربعة أرقام في هذه الصفحة، والتقريب يكفي.'}</p>${safe()}
  <div class="cur"><label for="land">العملة</label><select id="land">${Object.keys(LAND).map(k=>`<option value="${k}"${k===S.c?' selected':''}>${CUR[k]}</option>`).join('')}</select></div>
  ${row('home','مصروف البيت','طعام ومشتريات وبنزين',0,'تقريباً')}${row('rent','الإيجار','',1,'تقريباً')}${row('bills','الفواتير','كهرباء وجوال وإنترنت',0,'تقريباً')}${row('sal','راتبك','ما يصلك كل شهر',0,'تقريباً')}
  <p class="err" id="err" role="alert" hidden></p><button type="button" class="btn" data-go="2">التالي: أسرتك وحياتك</button><p class="sm ctr" style="margin-top:10px">${paid()?'خطتك مفتوحة. اكتب أرقامك، فتظهر محسوبة عليها.':'الحساب مجاني وبلا تسجيل، وخطة الحل اختيارية ومدفوعة'}</p>`;
@@ -149,6 +151,7 @@ const keep=id=>{const y=scrollY;draw();scrollTo(0,y);const e=id&&document.queryS
 const view=$('view');
 view.addEventListener('input',e=>{const t=e.target,d=t.dataset;if($('err'))$('err').hidden=true;
   if(t.id==='gr'){guess(+t.value);ring();return}
+  try{localStorage.removeItem('mt_from')}catch(x){}
   if(d.k){S.v[d.k]=read(t.value,!L().d);const n=$('y-'+d.k);if(n)n.innerHTML=ynote(d.k)}
   else if(t.id==='fee'){S.fee[S.c]=read(t.value,!L().d)||0;$('dn').innerHTML=depNote()}
   else if(d.xn){S.x[d.xn].n=t.value}else if(d.xa){S.x[d.xa].a=read(t.value,!L().d)}else return;
@@ -157,7 +160,7 @@ view.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   if(t.id==='land'){S.c=t.value;edit=false;keep('#land')}});
 /* أثناء الكتابة يظهر الرقم بلا فواصل، فلا يُقرأ «3,00» بعد حذف خانة على أنه 3 */
 const held=t=>{const d=t.dataset;return d.k?S.v[d.k]:d.xa?S.x[d.xa]&&S.x[d.xa].a:t.id==='fee'?feeOf():false};
-view.addEventListener('focusin',e=>{const v=held(e.target);if(v!=null&&v!==false)e.target.value=String(v)});
+view.addEventListener('focusin',e=>{const v=held(e.target);if(v!=null&&v!==false){e.target.value=String(v);/* الكتابة تستبدل الرقم القديم بدل أن تلتصق به */e.target.select()}});
 view.addEventListener('focusout',e=>{const v=held(e.target);if(v!==false)e.target.value=v==null?'':fmt(v)});
 /* زر الرجوع في الجوال يعيد إلى الصفحة السابقة من الحاسبة، ولا يخرج منها */
 const mark=(n,push)=>{try{history[push?'pushState':'replaceState']({p:n},'')}catch(e){}};
@@ -184,7 +187,7 @@ view.addEventListener('click',e=>{
   else if(d.xd){S.x.splice(+d.xd,1);plan2(T=>['cap','off'].forEach(g=>{for(const k in T[g]||{})if(k[0]==='x')delete T[g][k]}));keep('#ax')}
   else if(d.off){off[d.off]=!off[d.off];b.setAttribute('aria-pressed',!!off[d.off]);if(eye){eye.disconnect();eye=null}play()}
   else if(b.id==='more'){all=true;keep()}
-  else if(b.id==='new'){if(!d.s){d.s=1;b.textContent='اضغط مرة ثانية لتمسح كل أرقامك';return}S=fresh();all=edit=false;off={};guess(0);try{localStorage.removeItem('mt_plan2')}catch(e){}intro=blank();mark(intro?0:1);draw(1)}
+  else if(b.id==='new'){if(!d.s){d.s=1;b.textContent='اضغط مرة ثانية لتمسح كل أرقامك';return}S=fresh();all=edit=false;off={};guess(0);try{localStorage.removeItem('mt_from');localStorage.removeItem('mt_plan2')}catch(e){}intro=blank();mark(intro?0:1);draw(1)}
   else if(b.id==='cp'){const r=calc(),q=`راتبي الصافي ${fmt(r.sal)} ${L().c} شهرياً، ومصاريفي الشهرية:\n${r.items.map(i=>`- ${i.n}: ${fmt(i.a)}`).join('\n')}\n\nكم أخفض من ${food(r)} كل شهر حتى يكفي راتبي 30 يوماً؟ أعطني رقماً واحداً فقط، بلا شرح.`;
     (navigator.clipboard?navigator.clipboard.writeText(q):Promise.reject()).then(()=>b.textContent='نُسخ السؤال',()=>{$('air').innerHTML=`<p class="res" style="white-space:pre-line;user-select:text">${esc(q)}</p>`})}
 });
